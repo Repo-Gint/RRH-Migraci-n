@@ -23,6 +23,22 @@ class EmpleadosService
         $this->usuariosRepository  = $usuariosRepository; 
     }
 
+    public function obtenerRecursosRegistroEmpleado() {
+        $estudios            = $this->empleadosRepository->obtenerListaEstudios();
+        $comprobanteEstudios = $this->empleadosRepository->obtenerListaComprobanteEstudios();
+        $estadoCivil         = $this->empleadosRepository->obtenerListaEstadoCivil();
+
+        return response()->json(
+            [
+                'mensaje' => 'Se obtuvo los recursos correctamente',
+
+                'listaEstudios'            => $estudios,
+                'listaComprobanteEstudios' => $comprobanteEstudios,
+                'listaEstadoCivil'         => $estadoCivil   
+            ]
+        );
+    }
+
     public function registrarEmpleado(array $empleado) {
         
         // 1. Limpiamos acentos y espacios de los nombres

@@ -12,7 +12,6 @@ class DepartamentosRepository
         $registro->departaments_en = $departamento['departaments_en'];
         $registro->departaments_es = $departamento['departaments_es'];
         $registro->acronym         = $departamento['acronym'];
-        $registro->slug            = $departamento['slug']; 
         $registro->active          = 1; 
 
         $registro->save();
@@ -24,9 +23,8 @@ class DepartamentosRepository
         $query = CatDepartamentos::select(
             'id_departaments',
             'departaments_en',
-            'id_departaments_es',
+            'departaments_es', 
             'acronym',
-            'slug',
             'active'
         );
 
@@ -37,25 +35,21 @@ class DepartamentosRepository
         $query = CatDepartamentos::select(
             'id_departaments',
             'departaments_en',
-            'id_departaments_es',
+            'departaments_es', 
             'acronym',
-            'slug',
             'active'
-        )
-
+        ) 
         ->where('id_departaments', $pkDepartamento);
 
-        return $query->get();
+        return $query->first();
     }
 
     public function actualizarDepartamento(int $id, array $departamento) {
         $actualizar = CatDepartamentos::findOrFail($id);
         
-        $actualizar->departaments_en    = $departamento['departaments_en']; 
-        $actualizar->id_departaments_es = $departamento['id_departaments_es'];
-        $actualizar->acronym            = $departamento['acronym']; 
-        $actualizar->slug               = $departamento['slug']; 
-
+        $actualizar->departaments_en = $departamento['departaments_en']; 
+        $actualizar->departaments_es = $departamento['departaments_es']; 
+        $actualizar->acronym         = $departamento['acronym']; 
         $actualizar->save();
     }
 }

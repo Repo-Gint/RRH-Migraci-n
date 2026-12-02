@@ -47,7 +47,7 @@ class EmpresasController extends Controller
         }
     } 
 
-    public function obtenerDetalleEmpresas($pkEmpresa) {
+    public function obtenerDetalleEmpresas(int $pkEmpresa) {
         try {
             return $this->empresasService->obtenerDetalleEmpresa((int) $pkEmpresa);
         } catch (\Throwable $error) {

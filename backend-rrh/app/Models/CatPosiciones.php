@@ -15,15 +15,9 @@ class CatPosiciones extends Model
 
     protected $fillable = [
         'id_positions',
-        'id_parent',
-        'id_hierarchy',
-        'id_departament',
         'code',
         'position_es',
         'position_en',
-        'description',
-        'responsability',
-        'vacancies',
         'slug',
         'active',
     ];

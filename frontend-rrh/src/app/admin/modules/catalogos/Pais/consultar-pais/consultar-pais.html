@@ -24,21 +24,6 @@
                     </div>
                 </div>
 
-                <!-- Botón Switch Todos/Activos/Inactivos -->
-                <div class="col-lg-5 col-md-6 d-flex justify-content-end align-items-center gap-3">
-                    <div class="status-segment-switch d-inline-flex align-items-center bg-white border rounded-pill p-1 shadow-xs">
-                        <i class="bi bi-funnel text-primary fs-5 ms-2 me-1"></i>
-                        <button type="button" class="btn btn-sm rounded-pill px-3 py-1 text-secondary font-medium transition-all" [class.active-pill]="filtroEstado === 'todos'" (click)="setFiltroEstado('todos')">
-                            Todos
-                        </button>
-                        <button type="button" class="btn btn-sm rounded-pill px-3 py-1 text-secondary font-medium transition-all" [class.active-pill]="filtroEstado === 'activos'" (click)="setFiltroEstado('activos')">
-                            Activos
-                        </button>
-                        <button type="button" class="btn btn-sm rounded-pill px-3 py-1 text-secondary font-medium transition-all" [class.active-pill]="filtroEstado === 'inactivos'" (click)="setFiltroEstado('inactivos')">
-                            Inactivos
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

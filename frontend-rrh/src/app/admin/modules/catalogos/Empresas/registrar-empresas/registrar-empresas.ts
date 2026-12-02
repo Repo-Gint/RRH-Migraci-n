@@ -115,14 +115,9 @@ export class RegistrarEmpresas {
 
       this.empresas.registrarEmpresas(empresas).toPromise().then(
         respuesta => {
-          // 1. Al asignar el ID, Angular cambia el modal a modo "Actualizar"
           this.pkEmpresas = respuesta.pkEmpresas;
           this.ch.markForCheck();
-
-          // 2. Ejecutamos el detalle en segundo plano sin bloquear la alerta
           this.obtenerDetalleEmpresas(respuesta.pkEmpresas);
-
-          // 3. Mostramos la alerta de éxito directamente (Cierra el "Espere un momento...")
           this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
         }, error => {
           this.messages.mensajeGenerico('Ocurrió un error al registrar la empresa.', 'error', 'Error interno');

@@ -28,4 +28,8 @@ export class DepartamentosService {
 		return this.http.put<any>(`${api}/departamentos/actualizarDepartamento`, departamento);
 	}
 
+  public cambiarStatusDepartamento(pkDepartamento: number): Observable<any> {
+		return this.http.get<any>(`${api}/departamentos/cambiarStatusDepartamento/${pkDepartamento}`)
+	}
+
 }

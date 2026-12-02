@@ -6,6 +6,12 @@ import { UsuariosService } from '../../services/api/usuarios/usuarios';
 import { ModalService } from '../../services/modal/modal';
 import { RegistrarPais } from '../../modules/catalogos/Pais/registrar-pais/registrar-pais';
 import { RegistrarEmpresas } from '../../modules/catalogos/Empresas/registrar-empresas/registrar-empresas';
+import { RegistrarDepartamento } from '../../modules/catalogos/Departamentos/registrar-departamento/registrar-departamento';
+import { RegistrarEstadocivil } from '../../modules/catalogos/EstadoCivil/registrar-estadocivil/registrar-estadocivil';
+import { RegistrarEstudios } from '../../modules/catalogos/Estudios/registrar-estudios/registrar-estudios';
+import { RegistrarPosiciones } from '../../modules/catalogos/Posiciones/registrar-posiciones/registrar-posiciones';
+import { RegistrarTipoempleado } from '../../modules/catalogos/TipoEmpleado/registrar-tipoempleado/registrar-tipoempleado';
+import { RegistrarParentezco } from '../../modules/catalogos/Parentezco/registrar-parentezco/registrar-parentezco';
 
 @Component({
   selector: 'app-sidenav',
@@ -73,9 +79,28 @@ export class Sidenav {
   protected abrirModalRegistrarEmpresas():void {
     this.modal.abrirModalConComponente(RegistrarEmpresas, {pkEmpresas: null}, 'lg-modal');
   }
-  abrirModalRegistrarUsuario() {}
-  abrirModalRegistrarArea() {}
-  abrirModalRegistrarDepartamento() {}
-  abrirModalRegistrarMaquinas() {}
-  abrirModalRegistrarMonedas() {}
+
+  protected abrirModalRegistrarDepartamentos(): void {
+    this.modal.abrirModalConComponente(RegistrarDepartamento, {pkDepartamento: null}, 'lg-modal');
+  }
+
+  protected abrirModalRegistrarEstadoCivil(): void {
+    this.modal.abrirModalConComponente(RegistrarEstadocivil, {pkestadoCivil: null}, 'lg-modal');
+  }
+
+  protected abrirModalRegistrarEstudios(): void {
+    this.modal.abrirModalConComponente(RegistrarEstudios, {pkEstudios: null}, 'lg-modal');
+  }
+
+  protected abrirModalRegistrarPosiciones(): void {
+    this.modal.abrirModalConComponente(RegistrarPosiciones, {pkPosiciones: null}, 'lg-modal');
+  } 
+
+  protected abrirModalRegistrarTipoempleado(): void {
+    this.modal.abrirModalConComponente(RegistrarTipoempleado, {pkTipoempleado: null}, 'lg-modal');
+  } 
+
+  protected abrirModalRegistrarParentezco(): void {
+    this.modal.abrirModalConComponente(RegistrarParentezco, {pkParentezco: null}, 'lg-modal');
+  } 
 }

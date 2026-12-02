@@ -54,7 +54,7 @@ export class ConsultarPais {
     public repetitiveInstruction(): void {
         this.intervalo = setInterval(() => {
             this.obtenerListaPaises(false);
-        }, 10000);
+        }, 1000);
     }
 
     public async obtenerListaPaises(mostrarLoader: boolean = true): Promise<any> {

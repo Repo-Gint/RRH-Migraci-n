@@ -1,0 +1,108 @@
+<div class="pagetitle mb-4">
+    <h1><i class="bi bi-heart-pulse-fill text-indigo me-2"></i>Estudios</h1>
+    <nav>
+        <ol class="breadcrumb mb-0 fs-7">
+            <li class="breadcrumb-item text-muted"><i class="bi bi-house-door me-1"></i> Inicio</li>
+            <li class="breadcrumb-item text-muted">Catálogos</li>
+            <li class="breadcrumb-item active fw-bold text-indigo">Gestión de Tipo empleado</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section dashboard container-fluid px-0">
+    <!-- Barra Superior de Filtros y Acciones (Fluida) -->
+    <div class="card card-modern-header rounded-4 mb-4 w-100">
+        <div class="card-body py-3 px-4">
+            <div class="row align-items-center g-3">
+                <!-- Buscador Global -->
+                <div class="col-lg-7 col-md-6 col-12">
+                    <div class="input-group input-group-search">
+                        <span class="input-group-text bg-transparent border-0 text-indigo ps-3">
+                            <i class="bi bi-search fs-5"></i>
+                        </span>
+                        <input type="text" id="inputBusquedaGlobal" class="form-control bg-transparent border-0 ps-2 shadow-none fs-7 fw-medium" placeholder="Escribe para buscar estado civil o abreviatura... [CTRL + K]" [(ngModel)]="textoBusqueda" (input)="aplicarFiltros()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla Principal (Fluida de lado a lado) -->
+    <div class="card card-table-modern rounded-4 overflow-hidden w-100">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle text-center mb-0 w-100">
+                    <thead class="text-uppercase text-muted">
+                        <tr>
+                            <th class="text-start py-3 ps-4" style="width: 55%;">Tipo empleado</th>
+                            <th class="py-3" style="width: 30%;">Abreviatura / Slug</th>
+                            <th class="py-3 text-end pe-4" style="width: 15%;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let tipoempleados of datosPaginados" class="row-hover-effect">
+                            <td class="text-start ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box-gradient me-3 flex-shrink-0">
+                                        <i class="bi bi-heart-fill fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="fw-bold text-dark fs-6">{{ tipoempleados.type_employee }}</span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="badge text-indigo border px-3 py-2 fw-bold rounded-pill fs-7 shadow-xs" style="background-color: #e0e7ff; color: #4338ca;">
+                                    {{ tipoempleados.slug }}
+                                </span>
+                            </td>
+
+                            <td class="text-end pe-4">
+                                <div class="btn-group gap-2">
+                                    <button class="btn btn-action-modern border-0" title="Editar registro"
+                                        (click)="abrirModalRegistrarTipoempleado(tipoempleados.id_type_employee)">
+                                        <i class="bi bi-pencil-fill fs-6"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr *ngIf="datosPaginados.length === 0">
+                            <td colspan="3" class="text-center py-5 text-muted">
+                                <div class="mb-3">
+                                    <i class="bi bi-folder2-open fs-1 text-indigo opacity-50"></i>
+                                </div>
+                                <h5 class="fw-bold text-secondary">No se encontraron registros</h5>
+                                <p class="mb-0 fs-7 text-muted">Intenta buscar con otros términos o cambia de filtro.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paginación Footer -->
+        <div class="card-footer bg-white py-3 d-flex flex-column flex-md-row justify-content-between align-items-center border-0 px-4 gap-3">
+            <span class="text-muted fs-7">
+                Mostrando <strong class="text-dark">{{ datosPaginados.length }}</strong> de <strong class="text-dark">{{ datosFiltrados.length }}</strong> registros
+            </span>
+            <nav *ngIf="totalPaginas > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" [class.disabled]="paginaActual === 1">
+                        <button class="page-link shadow-none d-flex align-items-center gap-1 py-2 px-3 fw-semibold border-0 bg-light rounded-pill me-1" (click)="cambiarPagina(paginaActual - 1)">
+                            <i class="bi bi-chevron-left"></i> Anterior
+                        </button>
+                    </li>
+                    <li class="page-item" *ngFor="let p of paginas" [class.active]="p === paginaActual">
+                        <button class="page-link shadow-none py-2 px-3 fw-bold border-0 rounded-circle mx-1" [style.background]="p === paginaActual ? '#4f46e5' : '#f1f5f9'" [style.color]="p === paginaActual ? '#fff' : '#475569'" (click)="cambiarPagina(p)">{{ p }}</button>
+                    </li>
+                    <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+                        <button class="page-link shadow-none d-flex align-items-center gap-1 py-2 px-3 fw-semibold border-0 bg-light rounded-pill ms-1" (click)="cambiarPagina(paginaActual + 1)">
+                            Siguiente <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</section>

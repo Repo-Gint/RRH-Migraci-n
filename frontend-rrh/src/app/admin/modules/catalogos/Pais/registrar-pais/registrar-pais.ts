@@ -39,7 +39,7 @@ export class RegistrarPais {
   protected crearFormPais(): void {
     this.formPais = this.fb.group({
       country: [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -]+$')]],
-      flag:    [null], // Se manejará dinámicamente con el archivo seleccionado
+      flag:    [null],
       slug:    [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -]+$')]],
     });
 
@@ -76,8 +76,7 @@ export class RegistrarPais {
     this.formPais.get('flag')?.markAsTouched();
     this.formPais.get('flag')?.markAsDirty();
   }
-
-  // Comprueba si un campo es inválido
+  
   protected campoEsInvalido(nombreCampo: string): boolean {
     const campo = this.formPais.get(nombreCampo);
     return !!(campo && campo.invalid && (campo.touched || campo.dirty));

@@ -1,0 +1,22 @@
+.fs-7 {
+    font-size: 0.85rem;
+}
+
+.card-modern-header {
+    background: linear-gradient(135deg, #064B55 0%, #0E7C86 100%);
+    border: 1px solid #3AAFB9;
+    box-shadow: 0 10px 25px -5px rgba(3, 26, 31, 0.1), 0 8px 10px -6px rgba(6, 75, 85, 0.08);
+}
+
+.input-group-search {
+    border: 2px solid #8FD9DF;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.input-group-search:focus-within {
+    border-color: #3AAFB9;
+    box-shadow: 0 0 0 4px rgba(58, 175, 185, 0.25);
+}

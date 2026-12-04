@@ -1,1 +1,59 @@
-<p>consultar-parentezco works!</p>
+<app-tabla-catalogo-global titulo="Parentesco" icono="bi-people-fill" subtitulo="Gestión de Parentesco" placeholderBusqueda="Escribe para buscar por parentesco o abreviatura... [CTRL + K]"
+    mensajeVacio="No se encontraron registros de parentesco" [totalColumnas]="4" [paginador]="paginadorParentezco"
+    [(datosPaginados)]="datosPaginados" (consultar)="obtenerListaParentezco($event)">
+
+    <tr columnas>
+        <th class="text-start py-3 ps-4 col-parentezco"><i class="bi bi-person-heart me-1"></i> Parentesco</th>
+        <th class="py-3 col-slug"><i class="bi bi-tag-fill me-1"></i> Abreviatura / Slug</th>
+        <th class="py-3 col-status"><i class="bi bi-activity me-1"></i> Status</th>
+        <th class="py-3 text-end pe-4 col-acciones"><i class="bi bi-sliders me-1"></i> Acciones</th>
+    </tr>
+
+    <ng-container filas>
+        <tr *ngFor="let parentezco of datosPaginados" class="row-hover-effect">
+            <td class="text-start ps-4">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box-gradient me-3 flex-shrink-0">
+                        <i class="bi bi-people fs-5"></i>
+                    </div>
+                    <span class="fw-bold text-dark fs-6">{{ parentezco.relationships }}</span>
+                </div>
+            </td>
+
+            <td>
+                <span class="badge badge-slug border px-3 py-2 fw-bold rounded-pill fs-7 shadow-xs">
+                    {{ parentezco.slug }}
+                </span>
+            </td>
+
+            <td>
+                <span class="badge px-3 py-2 rounded-pill fw-bold fs-7"
+                      [ngClass]="(parentezco.active == 1 || parentezco.active === true || parentezco.estado?.toLowerCase() === 'activo') 
+                        ? 'badge-status-active' 
+                        : 'badge-status-inactive'">
+                    <i class="bi me-1" [ngClass]="(parentezco.active == 1 || parentezco.active === true || parentezco.estado?.toLowerCase() === 'activo') ? 'bi-check-circle-fill' : 'bi-x-circle-fill'"></i>
+                    {{ parentezco.estado }}
+                </span>
+            </td>
+
+            <td class="text-end pe-4">
+                <div class="btn-group gap-2">
+                    <button class="btn btn-action-modern border-0" title="Editar"
+                        (click)="abrirModalRegistrarParentezco(parentezco.id_relationships)">
+                        <i class="bi bi-pencil-fill fs-6"></i>
+                    </button>
+                    <button *ngIf="!(parentezco.active == 1 || parentezco.active === true || parentezco.estado?.toLowerCase() === 'activo')" 
+                            class="btn btn-action-success border-0" title="Activar"
+                        (click)="cambiarStatus(parentezco)">
+                        <i class="bi bi-check-lg fs-6"></i>
+                    </button>
+                    <button *ngIf="parentezco.active == 1 || parentezco.active === true || parentezco.estado?.toLowerCase() === 'activo'" 
+                            class="btn btn-action-danger border-0" title="Desactivar"
+                        (click)="cambiarStatus(parentezco)">
+                        <i class="bi bi-trash-fill fs-6"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </ng-container>
+</app-tabla-catalogo-global>

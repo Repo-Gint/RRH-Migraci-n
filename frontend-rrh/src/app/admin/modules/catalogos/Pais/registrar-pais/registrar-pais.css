@@ -1,130 +1,116 @@
-/* Borde superior azul institucional */
-.modal-content {
-    border-top: 4px solid #3b82f6 !important;
+.flag-preview-wrapper {
+    transition: transform 0.25s ease;
 }
 
-.fs-7 { font-size: 0.85rem; }
-.fs-xxs { font-size: 0.7rem; }
-.cursor-pointer { cursor: pointer; }
+.flag-preview-wrapper:hover {
+    transform: translateY(-2px);
+}
 
-/* Custom Input Groups */
-.input-group-custom {
-    border: 1.5px solid #cbd5e1;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.flag-preview-img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+.flag-preview-wrapper:hover .flag-preview-img {
+    filter: brightness(0.85);
+}
+
+.flag-zoom-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background-color: rgba(3, 26, 31, 0.78);
+    color: #8FD9DF;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    pointer-events: auto;
+}
+
+.btn-remove-flag {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-remove-flag:hover {
+    transform: scale(1.12);
+}
+
+.btn-upload-flag {
+    background-color: #DDF7F8;
+    color: #064B55;
+    border: 1.5px solid #3AAFB9;
+    transition: all 0.25s ease;
+}
+
+.btn-upload-flag:hover {
+    background-color: #0E7C86;
+    color: #ffffff;
+    border-color: #064B55;
+}
+
+/* Lightbox de imagen ampliada */
+.flag-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 26, 31, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 1.5rem;
+    animation: fadeInLightbox 0.22s ease;
+}
+
+.flag-lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 85vh;
+    animation: zoomInLightbox 0.25s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.flag-lightbox-img {
+    max-width: 85vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 2px solid #3AAFB9;
     background-color: #ffffff;
 }
 
-.input-group-custom:focus-within {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+.btn-close-lightbox {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #064B55;
+    border: 1.5px solid #3AAFB9;
 }
 
-.input-group-custom .form-control {
-    border: none;
-    font-size: 0.875rem;
+@keyframes fadeInLightbox {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
-/* Estado de Error (Rojo Animado) */
-.input-group-custom.is-invalid-group {
-    border-color: #ef4444 !important;
-    background-color: #fef2f2 !important;
-    animation: shakeError 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-.input-group-custom.is-invalid-group:focus-within {
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
-}
-
-/* Estado de Éxito (Verde Animado) */
-.input-group-custom.is-valid-group {
-    border-color: #10b981 !important;
-    background-color: #f0fdf4 !important;
-}
-
-.input-group-custom.is-valid-group:focus-within {
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
-}
-
-.input-group-custom.is-invalid-group .input-group-text,
-.input-group-custom.is-invalid-group .form-control,
-.input-group-custom.is-valid-group .input-group-text,
-.input-group-custom.is-valid-group .form-control {
-    background-color: transparent !important;
-}
-
-/* Animación de la Palomita Verde */
-@keyframes checkPop {
-    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-    70% { transform: scale(1.2) rotate(0deg); }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-}
-
-.animate-check-pop {
-    animation: checkPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-@keyframes shakeError {
-    10%, 90% { transform: translate3d(-1px, 0, 0); }
-    20%, 80% { transform: translate3d(2px, 0, 0); }
-    30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
-    40%, 60% { transform: translate3d(3px, 0, 0); }
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-}
-
-.animate-pulse { animation: pulse 1.5s infinite; }
-
-.animate-fade-in { animation: fadeIn 0.25s ease-in-out; }
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-3px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* Botones Animados */
-.btn-animated {
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-animated:hover { transform: translateY(-2px); }
-.btn-animated:active { transform: translateY(0) scale(0.98); }
-
-.btn-cancel {
-    background-color: #f1f5f9;
-    border: 1px solid #e2e8f0;
-}
-
-.btn-cancel:hover {
-    background-color: #fee2e2;
-    color: #dc2626 !important;
-    border-color: #fca5a5;
-}
-
-.btn-primary-custom {
-    background-color: #2563eb;
-    color: #ffffff;
-    border: none;
-}
-
-.btn-primary-custom:hover {
-    background-color: #1d4ed8;
-    box-shadow: 0 6px 15px -3px rgba(37, 99, 235, 0.4) !important;
-}
-
-.btn-warning-custom {
-    background-color: #f59e0b;
-    color: #ffffff;
-    border: none;
-}
-
-.btn-warning-custom:hover {
-    background-color: #d97706;
-    box-shadow: 0 6px 15px -3px rgba(245, 158, 11, 0.4) !important;
+@keyframes zoomInLightbox {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
 }

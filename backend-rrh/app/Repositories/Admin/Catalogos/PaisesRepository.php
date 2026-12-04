@@ -25,24 +25,29 @@ class PaisesRepository
         return $registro->id_country;
     }
 
-    public function obtenerListaPaises() {
-        $paises = TblPaises::select(
+    public function obtenerListaPaises(int $page, int $perPage, string $search) {
+        $query = TblPaises::select(
             'id_country',
             'country',
             'slug',
             'flag',
             'active'
-        )->get();
-
-
-        $paises->map(function($pais) {
-            if ($pais->flag) {
-                $pais->flag = asset('storage/' . $pais->flag);
-            }
-            return $pais;
+        )
+        ->where(function ($q) use ($search) {
+            $q->where('country', 'LIKE', "%{$search}%")
+              ->orWhere('slug', 'LIKE', "%{$search}%");
         });
 
-        return $paises;
+        return $query->paginate($perPage, ['*'], 'page', $page);
+    }
+
+    public function obtenerListaPaisesActivos() {
+        return TblPaises::select(
+            'id_country',
+            'country'
+        )
+        ->where('active', 1)
+        ->get();
     }
 
     public function obtenerDetallePaises(int $pkPaises) {

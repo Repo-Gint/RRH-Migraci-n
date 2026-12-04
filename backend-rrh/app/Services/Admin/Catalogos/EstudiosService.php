@@ -27,8 +27,12 @@ class EstudiosService
         );
     }
 
-    public function obtenerListaEstudios() {
-        $estudios = $this->estudiosRepository->obtenerListaEstudios();
+    public function obtenerListaEstudios(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+
+        $estudios = $this->estudiosRepository->obtenerListaEstudios($page, $perPage, $search);
 
         return response()->json(
             [

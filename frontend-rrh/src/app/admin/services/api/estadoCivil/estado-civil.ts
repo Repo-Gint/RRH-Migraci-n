@@ -15,8 +15,8 @@ export class EstadoCivilService {
 		return this.http.post<any>(`${api}/estadocivil/registrarestadoCivil`, estadocivil);
 	} 
 
-  public obtenerListaestadoCivil(): Observable<any> {
-  	return this.http.get<any>(`${api}/estadocivil/obtenerListaestadoCivil`);
+  public obtenerListaestadoCivil(paginacion: any): Observable<any> {
+    return this.http.post<any>(`${api}/estadocivil/obtenerListaestadoCivil`, paginacion);
   }
 
   public obtenerDetalleestadoCivil(pkestadoCivil: number): Observable<any> {

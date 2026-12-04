@@ -35,9 +35,9 @@ class ParentezcoController extends Controller
         }
     }
 
-    public function obtenerListaParentezco() {
+    public function obtenerListaParentezco(Request $request) {
         try {
-            return $this->parentezcoService->obtenerListaParentezco();
+            return $this->parentezcoService->obtenerListaParentezco($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de Parentezco');

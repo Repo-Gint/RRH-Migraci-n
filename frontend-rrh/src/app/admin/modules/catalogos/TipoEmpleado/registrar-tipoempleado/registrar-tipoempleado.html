@@ -1,118 +1,78 @@
-<div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-    <!-- Encabezado con línea superior azul y botón de cierre -->
-    <div class="modal-header border-0 pb-0 pt-4 px-4 position-relative">
-        <div class="w-100">
-            <div class="d-flex align-items-center justify-content-between">
-                <h4 class="fw-bold text-dark mb-1 fs-5">
-                    {{pkTipoempleado == null ? 'Registrar' : 'Actualizar'}} Tipo empleado
-                </h4>
-                <button type="button" class="btn-close text-muted shadow-none" aria-label="Close" (click)="cerrarModal()"></button>
+<app-modal-catalogo-global #modal tituloCatalogo="Tipo de Empleado" icono="bi-person-badge-fill"
+    [esEdicion]="pkTipoempleado != null" [formGroup]="formTipoempleado" (registrar)="registrartipoEmpleado()"
+    (actualizar)="actualizartipoEmpleado()" (cerrar)="cerrarModal()">
+
+    <form [formGroup]="formTipoempleado" class="row g-4" autocomplete="off">
+
+        <!-- Campo 1: Tipo Empleado -->
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="type_employee" class="form-label fw-bold text-dark fs-7 mb-0">Tipo de Empleado:</label>
+                <span class="badge badge-required fs-xxs fw-bold px-2 py-1 rounded">REQUERIDO</span>
             </div>
-            
-            <nav class="d-flex align-items-center gap-2">
-                <ol class="breadcrumb mb-0 fs-7">
-                    <li class="breadcrumb-item text-muted">Tipo empleado</li>
-                    <li class="breadcrumb-item active fw-medium text-secondary">
-                        {{pkTipoempleado == null ? 'Registrar' : 'Actualizar'}} Tipo empleado
-                    </li>
-                </ol>
-            </nav>
-        </div>
-    </div>
+            <div class="input-group input-group-custom" [class.is-invalid-group]="modal.campoEsInvalido('type_employee')"
+                 [class.is-valid-group]="modal.campoEsValido('type_employee')">
+                <span class="input-group-text bg-white border-end-0 ps-3">
+                    <i class="bi bi-person-badge input-icon-teal fs-6"></i>
+                </span>
+                <input id="type_employee" type="text" class="form-control border-start-0 ps-2 shadow-none" placeholder="Ej. Administrativo" formControlName="type_employee">
 
-    <!-- Cuerpo del Formulario -->
-    <div class="modal-body p-4">
-        <div class="card border border-light-subtle rounded-4 bg-light-subtle shadow-none">
-            <div class="card-body p-4">
-                <form [formGroup]="formTipoempleado" class="row g-4" autocomplete="off">
-                    
-                    <!-- Campo 1: Codigo -->
-                    <div class="col-lg-6">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <label for="code" class="form-label fw-bold text-dark fs-7 mb-0">Tipo Empleado:</label>
-                            <span class="badge bg-primary-subtle text-primary fs-xxs fw-bold px-2 py-1 rounded">REQUERIDO</span>
-                        </div>
-                        <div class="input-group input-group-custom" [class.is-invalid-group]="campoEsInvalido('type_employee')"
-                             [class.is-valid-group]="campoEsValido('type_employee')">
-                            <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                                <i class="bi bi-code-slash fs-6"></i>
-                            </span>
-                            <input id="code" type="text" class="form-control border-start-0 ps-2 shadow-none" placeholder="Ej. POS-01" formControlName="type_employee">
-                            
-                            <!-- Icono de Error -->
-                            <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="campoEsInvalido('type_employee')">
-                                <i class="bi bi-exclamation-circle-fill text-danger fs-6 animate-pulse"></i>
-                            </span>
+                <!-- Icono de Error -->
+                <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="modal.campoEsInvalido('type_employee')">
+                    <i class="bi bi-exclamation-circle-fill text-danger fs-6"></i>
+                </span>
 
-                            <!-- Icono de Éxito -->
-                            <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="campoEsValido('type_employee')">
-                                <i class="bi bi-check-circle-fill text-success fs-6 animate-check-pop"></i>
-                            </span>
-                        </div>
-                        
-                        <!-- Mensaje de error dinámico -->
-                        <div *ngIf="campoEsInvalido('type_employee')" class="text-danger fs-xxs mt-1 fw-semibold d-flex align-items-center gap-1 animate-fade-in">
-                            <i class="bi bi-x-circle-fill"></i>
-                            <span>{{ obtenerMensajeError('type_employee') }}</span>
-                        </div>
-                        <small *ngIf="!campoEsInvalido('type_employee')" class="text-muted d-block mt-1 fs-xxs">
-                            Código único de la posición.
-                        </small>
-                    </div>
-
-                    <!-- Campo 2: Abreviatura (Slug) -->
-                    <div class="col-lg-6">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <label for="slug" class="form-label fw-bold text-dark fs-7 mb-0">Abreviatura / Slug:</label>
-                            <span class="text-muted fs-xxs fw-semibold">REQUERIDO</span>
-                        </div>
-                        <div class="input-group input-group-custom" [class.is-invalid-group]="campoEsInvalido('slug')"
-                             [class.is-valid-group]="campoEsValido('slug')">
-                            <span class="input-group-text bg-white border-end-0 text-muted ps-3">
-                                <i class="bi bi-tag fs-6"></i>
-                            </span>
-                            <input id="slug" type="text" class="form-control border-start-0 ps-2 shadow-none fw-semibold" placeholder="dev" formControlName="slug">
-                            
-                            <!-- Icono de Error -->
-                            <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="campoEsInvalido('slug')">
-                                <i class="bi bi-exclamation-circle-fill text-danger fs-6 animate-pulse"></i>
-                            </span>
-
-                            <!-- Icono de Éxito -->
-                            <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="campoEsValido('slug')">
-                                <i class="bi bi-check-circle-fill text-success fs-6 animate-check-pop"></i>
-                            </span>
-                        </div>
-
-                        <!-- Mensaje de error dinámico -->
-                        <div *ngIf="campoEsInvalido('slug')" class="text-danger fs-xxs mt-1 fw-semibold d-flex align-items-center gap-1 animate-fade-in">
-                            <i class="bi bi-x-circle-fill"></i>
-                            <span>{{ obtenerMensajeError('slug') }}</span>
-                        </div>
-                    </div>
-
-                </form>
+                <!-- Icono de Éxito -->
+                <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="modal.campoEsValido('type_employee')">
+                    <i class="bi bi-check-circle-fill text-success fs-6"></i>
+                </span>
             </div>
+
+            <!-- Mensaje de error dinámico -->
+            <div *ngIf="modal.campoEsInvalido('type_employee')" class="text-danger fs-xxs mt-1 fw-semibold d-flex align-items-center gap-1">
+                <i class="bi bi-x-circle-fill"></i>
+                <span>{{ modal.obtenerMensajeError('type_employee') }}</span>
+            </div>
+            <small *ngIf="!modal.campoEsInvalido('type_employee')" class="text-muted d-block mt-1 fs-xxs">
+                Clasificación o tipo de empleado.
+            </small>
         </div>
-    </div>
 
-    <!-- Pie del Modal -->
-    <div class="modal-footer border-top-0 pt-0 pb-4 px-4 d-flex justify-content-end gap-2">
-        <button class="btn btn-animated btn-cancel rounded-pill px-4 py-2 text-secondary fw-semibold d-inline-flex align-items-center gap-2" 
-                (click)="cerrarModal()">
-            <i class="bi bi-x-circle fs-6"></i>
-            <span>{{cambiosForm || pkTipoempleado != null ? 'Cancelar' : 'Cerrar'}}</span>
-        </button>
+        <!-- Campo 2: Abreviatura (Slug) -->
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="slug" class="form-label fw-bold text-dark fs-7 mb-0">Abreviatura / Slug:</label>
+                <span class="badge badge-required fs-xxs fw-bold px-2 py-1 rounded">REQUERIDO</span>
+            </div>
+            <div class="input-group input-group-custom"
+                 [class.is-invalid-group]="modal.campoEsInvalido('slug')"
+                 [class.is-valid-group]="modal.campoEsValido('slug')">
+                <span class="input-group-text bg-white border-end-0 ps-3">
+                    <i class="bi bi-tag input-icon-teal fs-6"></i>
+                </span>
+                <input id="slug" type="text" class="form-control border-start-0 ps-2 shadow-none fw-semibold" placeholder="Ej. administrativo" formControlName="slug">
 
-        <button *ngIf="pkTipoempleado == null" class="btn btn-animated btn-primary-custom rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm" (click)="registrartipoEmpleado()">
-            <i class="bi bi-check-circle-fill fs-6"></i>
-            <span>Registrar</span>
-        </button> 
+                <!-- Icono de Error -->
+                <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="modal.campoEsInvalido('slug')">
+                    <i class="bi bi-exclamation-circle-fill text-danger fs-6"></i>
+                </span>
 
-        <button *ngIf="pkTipoempleado != null" class="btn btn-animated btn-warning-custom rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm" 
-                (click)="actualizartipoEmpleado()"> 
-            <i class="bi bi-arrow-repeat fs-6"></i>
-            <span>Actualizar</span>
-        </button>
-    </div>
-</div>
+                <!-- Icono de Éxito -->
+                <span class="input-group-text bg-white border-start-0 pe-3" *ngIf="modal.campoEsValido('slug')">
+                    <i class="bi bi-check-circle-fill text-success fs-6"></i>
+                </span>
+            </div>
+
+            <!-- Mensaje de error dinámico -->
+            <div *ngIf="modal.campoEsInvalido('slug')" class="text-danger fs-xxs mt-1 fw-semibold d-flex align-items-center gap-1">
+                <i class="bi bi-x-circle-fill"></i>
+                <span>{{ modal.obtenerMensajeError('slug') }}</span>
+            </div>
+            <small *ngIf="!modal.campoEsInvalido('slug')" class="text-muted d-block mt-1 fs-xxs">
+                Identificador corto sin caracteres especiales.
+            </small>
+        </div>
+
+    </form>
+
+</app-modal-catalogo-global>

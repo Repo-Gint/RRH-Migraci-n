@@ -16,22 +16,45 @@ class PaisesService
     }
 
     public function registrarPaises(array $paises, $file = null) {
-    $pkPaises = $this->paisesRepository->registrarPaises($paises, $file);
+        $pkPaises = $this->paisesRepository->registrarPaises($paises, $file);
 
-    return response()->json([
-        'pkPaises' => $pkPaises,
-        'mensaje'  => 'Se registro el pais con éxito',
-        'title'    => 'Registro exitoso'
-    ]);
-}
+        return response()->json([
+            'pkPaises' => $pkPaises,
+            'mensaje'  => 'Se registro el pais con éxito',
+            'title'    => 'Registro exitoso'
+        ]);
+    }
 
-    public function obtenerListaPaises() {
-        $paises = $this->paisesRepository->obtenerListaPaises();
+    public function obtenerListaPaises(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+
+        $paises = $this->paisesRepository->obtenerListaPaises($page, $perPage, $search);
+
+        $paises->getCollection()->transform(function ($pais) {
+            if ($pais->flag) {
+                $pais->flag = asset('storage/' . $pais->flag);
+            }
+            $pais->estado = $pais->active ? 'Activo' : 'Inactivo';
+            return $pais;
+        });
 
         return response()->json(
             [
                 'paises'  => $paises,
                 'mensaje' => 'Se obtuvo la información correctamente del pais con éxito'
+            ]
+        );
+    }
+
+    public function obtenerListaPaisesActivos() {
+        $paises = $this->paisesRepository->obtenerListaPaisesActivos();
+
+        return response()->json(
+            [
+                'paises'  => $paises,
+                'mensaje' => 'Se obtuvo la lista de países activos con éxito'
             ]
         );
     }
@@ -47,8 +70,8 @@ class PaisesService
         );
     }
 
-    public function actualizarPaises(array $paises) {
-        $this->paisesRepository->actualizarPaises($paises['pkPaises'], $paises['paises']);
+    public function actualizarPaises(array $paises, $file = null) {
+        $this->paisesRepository->actualizarPaises($paises['pkPaises'], $paises['paises'], $file);
 
         return response()->json(
             [

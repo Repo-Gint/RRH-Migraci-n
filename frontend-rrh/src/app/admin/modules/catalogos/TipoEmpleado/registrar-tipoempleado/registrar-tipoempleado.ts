@@ -1,23 +1,25 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 import { ModalService } from '../../../../services/modal/modal';
 import { MessagesService } from '../../../../services/messages/messages';
 import { TipoEmpleadoService } from '../../../../services/api/tipoempleado/tipoempleado';
+import { ModalCatalogoGlobal } from '../../../../components/modal-catalogo-global/modal-catalogo-global';
 
 @Component({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, ModalCatalogoGlobal],
   standalone: true,
   selector: 'app-registrar-tipoempleado',
   styleUrl: './registrar-tipoempleado.css',
   templateUrl: './registrar-tipoempleado.html',
 })
-export class RegistrarTipoempleado {
-  @Input () pkTipoempleado: any = [];
+export class RegistrarTipoempleado implements OnInit {
+  @Input() pkTipoempleado: number | null = null;
 
-  protected formTipoempleado!: FormGroup
+  protected formTipoempleado!: FormGroup;
 
-  constructor (
+  constructor(
     private modal:         ModalService,
     private messages:      MessagesService,
     private ch:            ChangeDetectorRef,
@@ -25,102 +27,106 @@ export class RegistrarTipoempleado {
     private tipoempleados: TipoEmpleadoService
   ) {}
 
-  async ngOnInit(): Promise<any> {
+  async ngOnInit(): Promise<void> {
     this.messages.mensajeEsperar();
 
     this.crearFormTipoempleado();
-    if(this.pkTipoempleado != null) await this.obtenerDetalletipoEmpleado(this.pkTipoempleado);
+    if (this.pkTipoempleado != null) {
+      await this.obtenerDetalletipoEmpleado(this.pkTipoempleado);
+    }
 
     this.messages.cerrarMensajes();
   }
 
-  protected campoEsInvalido(nombreCampo: string): boolean {
-    const campo = this.formTipoempleado.get(nombreCampo);
-    return !!(campo && campo.invalid && (campo.touched || campo.dirty));
-  }
-
-  protected campoEsValido(nombreCampo: string): boolean {
-    const campo = this.formTipoempleado.get(nombreCampo);
-    return !!(campo && campo.valid && (campo.touched || campo.dirty));
-  }
-
-  protected obtenerMensajeError(nombreCampo: string): string {
-    const campo = this.formTipoempleado.get(nombreCampo);
-    if (!campo || !campo.errors) return '';
-
-    if (campo.errors['required']) return 'Este campo es obligatorio.';
-    if (campo.errors['pattern']) return 'Contiene caracteres no permitidos.';
-    return 'Campo inválido.';
-  }
-
-  protected crearFormTipoempleado() {
+  protected crearFormTipoempleado(): void {
     this.formTipoempleado = this.fb.group({
       type_employee: [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -]+$')]],
       slug:          [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -/]+$')]],
-    })
+    });
   }
 
-  public async obtenerDetalletipoEmpleado(pkTipoempleado: number): Promise<any> {
-    return this.tipoempleados.obtenerDetalletipoEmpleado(pkTipoempleado).toPromise().then(
-      respuesta => {
-        const tipoempleados = respuesta.tipoempleado;
-        this.formTipoempleado.get('type_employee')?.setValue(tipoempleados.type_employee);
-        this.formTipoempleado.get('slug')?.setValue(tipoempleados.slug);
-      }
+  public async obtenerDetalletipoEmpleado(pkTipoempleado: number): Promise<void> {
+    const respuesta: any = await firstValueFrom(
+      this.tipoempleados.obtenerDetalletipoEmpleado(pkTipoempleado)
     );
+    const tipoempleado = respuesta.tipoempleado;
+
+    if (tipoempleado) {
+      this.formTipoempleado.patchValue({
+        type_employee: tipoempleado.type_employee,
+        slug:          tipoempleado.slug
+      });
+      this.formTipoempleado.markAsPristine();
+    }
   }
 
   protected registrartipoEmpleado(): void {
     if (this.formTipoempleado.invalid) {
-      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Campos requeridos');
+      this.formTipoempleado.markAllAsTouched();
+      this.messages.mensajeGenerico(
+        'Aún hay campos vacíos o que no cumplen con la estructura correcta.',
+        'info',
+        'Campos requeridos'
+      );
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con el registro del Tipo empleado?', 'question', 'Registrar Tipo empleado').then(
-      respuesta => {
-        if (!respuesta.isConfirmed) return;
-        this.messages.mensajeEsperar();
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con el registro del Tipo de Empleado?',
+      'question',
+      'Registrar Tipo de Empleado'
+    ).then(async res => {
+      if (!res.isConfirmed) return;
+      this.messages.mensajeEsperar();
 
-        const tipoempleados: any = this.formTipoempleado.value;
-
-        this.tipoempleados.registrartipoEmpleado(tipoempleados).toPromise().then(
-          respuesta => {
-            this.pkTipoempleado = respuesta .pkTipoempleado;
-            this.ch.markForCheck();
-            this.obtenerDetalletipoEmpleado(respuesta.pkTipoempleado);
-            this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-          }, error => {
-            this.messages.mensajeGenerico('Ocurrió un error al registrar la posición.', 'error');
-          }
-        )
-      });
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.tipoempleados.registrartipoEmpleado(this.formTipoempleado.value)
+        );
+        this.pkTipoempleado = respuesta.pkTipoempleado;
+        this.ch.markForCheck();
+        await this.obtenerDetalletipoEmpleado(respuesta.pkTipoempleado);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('Ocurrió un error al registrar el Tipo de Empleado.', 'error');
+      }
+    });
   }
 
   protected actualizartipoEmpleado(): void {
     if (this.formTipoempleado.invalid) {
-      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Los campos requeridos están marcados con un *');
+      this.formTipoempleado.markAllAsTouched();
+      this.messages.mensajeGenerico(
+        'Aún hay campos vacíos o que no cumplen con la estructura correcta.',
+        'info',
+        'Campos requeridos'
+      );
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con la actualización de la Posición?', 'question', 'Actualizar Posición').then(
-      res => {
-        if (!res.isConfirmed) return;
-        this.messages.mensajeEsperar();
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con la actualización del Tipo de Empleado?',
+      'question',
+      'Actualizar Tipo de Empleado'
+    ).then(async res => {
+      if (!res.isConfirmed) return;
+      this.messages.mensajeEsperar();
 
-        const data: any = {
-          pkTipoempleado: this.pkTipoempleado,
-          tipoempleados: this.formTipoempleado.value
-        };
+      const data = {
+        pkTipoempleado: this.pkTipoempleado,
+        tipoempleados:  this.formTipoempleado.value
+      };
 
-        this.tipoempleados.actualizartipoEmpleado(data).toPromise().then(
-          respuesta => {
-            this.obtenerDetalletipoEmpleado(this.pkTipoempleado);
-            this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-          }, error => {
-            this.messages.mensajeGenerico('Ocurrió un error al actualizar el estudio.', 'error', 'Error interno');
-          }
-        )
-      });
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.tipoempleados.actualizartipoEmpleado(data)
+        );
+        await this.obtenerDetalletipoEmpleado(this.pkTipoempleado!);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('Ocurrió un error al actualizar el Tipo de Empleado.', 'error', 'Error interno');
+      }
+    });
   }
 
   get cambiosForm(): boolean {
@@ -136,14 +142,10 @@ export class RegistrarTipoempleado {
     this.messages.mensajeConfirmacionCustom(
       '¿Está seguro de cerrar sin guardar cambios?',
       'question',
-      'Cancelar registro'
-    ).then(
-      res => {
-        if (!res.isConfirmed) return;
-
-        this.modal.cerrarModal();
-      }
-    )
+      'Cancelar operación'
+    ).then(res => {
+      if (!res.isConfirmed) return;
+      this.modal.cerrarModal();
+    });
   }
-
 }

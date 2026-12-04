@@ -35,9 +35,9 @@ class EstadoCivilController extends Controller
         }
     }
 
-    public function obtenerListaestadoCivil() {
+    public function obtenerListaestadoCivil(Request $request) {
         try {
-            return $this->estadoCivilService->obtenerListaestadoCivil();
+            return $this->estadoCivilService->obtenerListaestadoCivil($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de los Estado Civil');
@@ -45,9 +45,9 @@ class EstadoCivilController extends Controller
 
             return response()->json(
                 [
-                    'error'   => $error,
+                    'error'   => $error->getMessage(),
                     'mensaje' => 'Ocurrio un error interno'
-                ]
+                ], 500
             );
         }
     }

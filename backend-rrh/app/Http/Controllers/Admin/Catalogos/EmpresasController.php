@@ -32,9 +32,9 @@ class EmpresasController extends Controller
         }
     }
 
-    public function obtenerListaEmpresas() {
+    public function obtenerListaEmpresas(Request $request) {
         try {
-            return $this->empresasService->obtenerListaEmpresas();
+            return $this->empresasService->obtenerListaEmpresas($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de las Empresas');
@@ -45,7 +45,7 @@ class EmpresasController extends Controller
                 'mensaje' => 'Ocurrio un error interno'
             ], 500);
         }
-    } 
+    }
 
     public function obtenerDetalleEmpresas(int $pkEmpresa) {
         try {

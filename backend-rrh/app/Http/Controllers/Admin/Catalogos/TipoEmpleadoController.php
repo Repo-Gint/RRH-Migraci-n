@@ -35,9 +35,9 @@ class TipoEmpleadoController extends Controller
         }
     }
 
-    public function obtenerListatipoEmpleado() {
+    public function obtenerListatipoEmpleado(Request $request) {
         try {
-            return $this->tipoEmpleadoService->obtenerListatipoEmpleado();
+            return $this->tipoEmpleadoService->obtenerListatipoEmpleado($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de Tipo Empleado');
@@ -45,7 +45,7 @@ class TipoEmpleadoController extends Controller
 
             return response()->json(
                 [
-                    'error'   => $error,
+                    'error'   => $error->getMessage(),
                     'mensaje' => 'Ocurrio un error interno'
                 ], 500
             );

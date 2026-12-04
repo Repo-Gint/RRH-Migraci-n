@@ -1,21 +1,24 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 import { ModalService } from '../../../../services/modal/modal';
 import { MessagesService } from '../../../../services/messages/messages';
 import { ParentezcoService } from '../../../../services/api/parentezco/parentezco';
+import { ModalCatalogoGlobal } from '../../../../components/modal-catalogo-global/modal-catalogo-global';
+
 
 @Component({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, ModalCatalogoGlobal],
   standalone: true,
   selector: 'app-registrar-parentezco',
   styleUrl: './registrar-parentezco.css',
   templateUrl: './registrar-parentezco.html',
 })
-export class RegistrarParentezco {
-  @Input () pkParentezco: any = [];
+export class RegistrarParentezco implements OnInit {
+  @Input() pkParentezco: number | null = null;
 
-  protected formParentezco!: FormGroup
+  protected formParentezco!: FormGroup;
 
   constructor(
     private modal:       ModalService,
@@ -23,106 +26,108 @@ export class RegistrarParentezco {
     private fb:          FormBuilder,
     private messages:    MessagesService,
     private parentezcos: ParentezcoService
-  ) {} 
+  ) {}
 
-  async ngOnInit(): Promise<any> {
+  async ngOnInit(): Promise<void> {
     this.messages.mensajeEsperar();
 
     this.crearFormParentezco();
-    if(this.pkParentezco != null) await this.obtenerDetalleParentezco(this.pkParentezco);
+    if (this.pkParentezco != null) {
+      await this.obtenerDetalleParentezco(this.pkParentezco);
+    }
 
     this.messages.cerrarMensajes();
   }
 
-  protected campoEsInvalido(nombreCampo: string): boolean {
-    const campo = this.formParentezco.get(nombreCampo);
-    return !!(campo && campo.invalid && (campo.touched || campo.dirty));
-  }
-
-  protected campoEsValido(nombreCampo: string): boolean {
-    const campo = this.formParentezco.get(nombreCampo);
-    return !!(campo && campo.valid && (campo.touched || campo.dirty));
-  }
-
-  protected obtenerMensajeError(nombreCampo: string): string {
-    const campo = this.formParentezco.get(nombreCampo);
-    if (!campo || !campo.errors) return '';
-
-    if (campo.errors['required']) return 'Este campo es obligatorio.';
-    if (campo.errors['pattern']) return 'Contiene caracteres no permitidos.';
-    return 'Campo inválido.';
-  }
-
-  protected crearFormParentezco() {
+  protected crearFormParentezco(): void {
     this.formParentezco = this.fb.group({
       relationships: [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -/]+$')]],
       slug:          [null, [Validators.required, Validators.pattern('^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9 -]+$')]],
-    })
+    });
   }
 
-  public async obtenerDetalleParentezco(pkParentezco: number): Promise<any> {
-    return this.parentezcos.obtenerDetalleParentezco(pkParentezco).toPromise().then(
-      respuesta => {
-        const parentezcos = respuesta.parentezco;
-        this.formParentezco.get('relationships')?.setValue(parentezcos.relationships);
-        this.formParentezco.get('slug')?.setValue(parentezcos.slug);
-      }
+  public async obtenerDetalleParentezco(pkParentezco: number): Promise<void> {
+    const respuesta: any = await firstValueFrom(
+      this.parentezcos.obtenerDetalleParentezco(pkParentezco)
     );
+    const parentezco = respuesta.parentezco;
+
+    if (parentezco) {
+      this.formParentezco.patchValue({
+        relationships: parentezco.relationships,
+        slug:          parentezco.slug
+      });
+      this.formParentezco.markAsPristine();
+    }
   }
 
   protected registrarParentezco(): void {
     if (this.formParentezco.invalid) {
-      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Campos requeridos');
+      this.formParentezco.markAllAsTouched();
+      this.messages.mensajeGenerico(
+        'Aún hay campos vacíos o que no cumplen con la estructura correcta.',
+        'info',
+        'Campos requeridos'
+      );
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con el registro del Parentezco?', 'question', 'Registrar Parentezco').then(
-      res => {
-        if(!res.isConfirmed) return;
-        this.messages.mensajeEsperar();
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con el registro del Parentezco?',
+      'question',
+      'Registrar Parentezco'
+    ).then(async res => {
+      if (!res.isConfirmed) return;
+      this.messages.mensajeEsperar();
 
-        const parentezcos: any = this.formParentezco.value;
-
-        this.parentezcos.registrarParentezco(parentezcos).toPromise().then(
-          respuesta => {
-            this.pkParentezco = respuesta.pkParentezco;
-            this.ch.markForCheck();
-            this.obtenerDetalleParentezco(respuesta.pkParentezco);
-            this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-          }, error => {
-            this.messages.mensajeGenerico('Ocurrió un error al registrar el parentezco.', 'error');
-          }
-        )
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.parentezcos.registrarParentezco(this.formParentezco.value)
+        );
+        this.pkParentezco = respuesta.pkParentezco;
+        this.ch.markForCheck();
+        await this.obtenerDetalleParentezco(respuesta.pkParentezco);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('Ocurrió un error al registrar el parentezco.', 'error');
       }
-    );
+    });
   }
 
   protected actualizarParentezco(): void {
-    if(this.formParentezco.invalid) {
-      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Los campos requeridos están marcados con un *');
+    if (this.formParentezco.invalid) {
+      this.formParentezco.markAllAsTouched();
+      this.messages.mensajeGenerico(
+        'Aún hay campos vacíos o que no cumplen con la estructura correcta.',
+        'info',
+        'Campos requeridos'
+      );
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con la actualización del Parentezco?', 'question', 'Actualizar Parentezco').then(
-      res => {
-        if(!res.isConfirmed) return;
-        this.messages.mensajeEsperar();
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con la actualización del Parentezco?',
+      'question',
+      'Actualizar Parentezco'
+    ).then(async res => {
+      if (!res.isConfirmed) return;
+      this.messages.mensajeEsperar();
 
-        const data: any = {
-          pkParentezco: this.pkParentezco,
-          parentezcos: this.formParentezco.value
-        };
+      const data = {
+        pkParentezco: this.pkParentezco,
+        parentezco:   this.formParentezco.value
+      };
 
-        this.parentezcos.actualizarParentezco(data).toPromise().then(
-          respuesta => {
-            this.obtenerDetalleParentezco(this.pkParentezco);
-            this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-          }, error => {
-            this.messages.mensajeGenerico('Ocurrió un error al actualizar el parentezco.', 'error', 'Error interno');
-          }
-        )
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.parentezcos.actualizarParentezco(data)
+        );
+        await this.obtenerDetalleParentezco(this.pkParentezco!);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('Ocurrió un error al actualizar el parentezco.', 'error', 'Error interno');
       }
-    )
+    });
   }
 
   get cambiosForm(): boolean {
@@ -138,13 +143,10 @@ export class RegistrarParentezco {
     this.messages.mensajeConfirmacionCustom(
       '¿Está seguro de cerrar sin guardar cambios?',
       'question',
-      'Cancelar registro'
-    ).then(
-      res => {
-        if (!res.isConfirmed) return;
-
-        this.modal.cerrarModal();
-      }
-    )
+      'Cancelar operación'
+    ).then(res => {
+      if (!res.isConfirmed) return;
+      this.modal.cerrarModal();
+    });
   }
 }

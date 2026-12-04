@@ -1,1 +1,37 @@
-<p>consultar-comprobantesestudios works!</p>
+<app-tabla-catalogo-global titulo="Comprobante Estudios" icono="bi-mortarboard-fill" subtitulo="Gestión de Estudios" imagenBanner="images/comprobante_estudios.webp"
+    placeholderBusqueda="Escribe para buscar estudio o abreviatura... [CTRL + K]" mensajeVacio="No se encontraron registros" [totalColumnas]="3" 
+    [paginador]="paginadorcomprobanteEstudios" [(datosPaginados)]="datosPaginados" (consultar)="obtenerListacomprobanteEstudios($event)">
+
+    <tr columnas>
+        <th class="text-start py-3 ps-4 col-estudio">Estudio</th>
+        <th class="py-3 col-slug">Abreviatura / Slug</th>
+        <th class="py-3 text-end pe-4 col-acciones">Acciones</th>
+    </tr>
+
+    <ng-container filas>
+        <tr *ngFor="let comprobanteestudios of datosPaginados" class="row-hover-effect">
+            <td class="text-start ps-4">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box-gradient me-3 flex-shrink-0">
+                        <i class="bi bi-mortarboard fs-5"></i>
+                    </div>
+                    <span class="fw-bold text-dark fs-6">{{ comprobanteestudios.proof_of_study }}</span>
+                </div>
+            </td>
+
+            <td>
+                <span class="badge badge-slug border px-3 py-2 fw-bold rounded-pill fs-7 shadow-xs">
+                    {{ comprobanteestudios.slug }}
+                </span>
+            </td>
+
+            <td class="text-end pe-4">
+                <div class="btn-group gap-2">
+                    <button class="btn btn-action-modern border-0" title="Editar registro" (click)="abrirModalRegistrarComprobanteEstudios(comprobanteestudios.id_proof_of_study)">
+                        <i class="bi bi-pencil-fill fs-6"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </ng-container>
+</app-tabla-catalogo-global>

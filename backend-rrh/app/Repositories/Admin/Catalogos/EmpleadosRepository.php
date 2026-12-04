@@ -78,7 +78,7 @@ class EmpleadosRepository
                     'id_marital_status'  => $personal['id_marital_status'] ?? 0,
                     'gender'             => $personal['gender'] ?? '',
                     'nss'                => $personal['nss'] ?? '',
-                    'rc'                 => $personal['rc'] ?? '', // RFC
+                    'rfc'                => $personal['rfc'] ?? '', // RFC
                     'curp'               => $personal['curp'] ?? '',
                     'ine'                => $personal['ine'] ?? '',
                     'education'          => $personal['education'] ?? '',

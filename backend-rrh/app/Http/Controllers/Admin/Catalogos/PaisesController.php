@@ -19,7 +19,6 @@ class PaisesController extends Controller
 
     public function registrarPaises(Request $request) {
         try {
-            // CORRECCIÓN: Agregar 'return' para enviar el JSON al cliente
             return $this->paisesService->registrarPaises($request->all(), $request->file('flag'));
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
@@ -33,13 +32,29 @@ class PaisesController extends Controller
         }
     }
 
-    public function obtenerListaPaises() {
+    public function obtenerListaPaises(Request $request) {
         try {
-            // CORRECCIÓN: Agregar 'return'
-            return $this->paisesService->obtenerListaPaises();
+            return $this->paisesService->obtenerListaPaises($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de los paises');
+            Log::alert($error);
+
+            return response()->json(
+                [
+                    'error'   => $error,
+                    'mensaje' => 'Ocurrio un error interno' 
+                ], 500
+            );
+        }
+    }
+
+    public function obtenerListaPaisesActivos() {
+        try {
+            return $this->paisesService->obtenerListaPaisesActivos();
+        } catch (\Throwable $error) {
+            Log::alert('*********************************************');
+            Log::alert('Error al obtener la lista de países activos');
             Log::alert($error);
 
             return response()->json(
@@ -70,7 +85,6 @@ class PaisesController extends Controller
 
     public function actualizarPaises(Request $request) {
         try {
-            // CORRECCIÓN: Se envía el request y el archivo de la imagen al servicio
             return $this->paisesService->actualizarPaises($request->all(), $request->file('flag'));
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
@@ -97,7 +111,7 @@ class PaisesController extends Controller
             return response()->json([
                 'error'   => $error,
                 'mensaje' => 'Ocurrió un error interno'
-            ]);
+            ], 500);
         }
     }
 }

@@ -15,8 +15,8 @@ export class ParentezcoService {
 		return this.http.post<any>(`${api}/parentezco/registrarParentezco`, parentezcos);
 	} 
 
-  public obtenerListaParentezco(): Observable<any> {
-  	return this.http.get<any>(`${api}/parentezco/obtenerListaParentezco`);
+  public obtenerListaParentezco(paginacion: any): Observable<any> {
+  	return this.http.post<any>(`${api}/parentezco/obtenerListaParentezco`, paginacion);
   }
 
   public obtenerDetalleParentezco(pkParentezco: number): Observable<any> {

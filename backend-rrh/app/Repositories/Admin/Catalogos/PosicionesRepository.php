@@ -6,7 +6,7 @@ use App\Models\CatPosiciones;
 
 class PosicionesRepository
 {
-    public function registrarPosiciones(array $posiciones){
+    public function registrarPosiciones(array $posiciones) {
         $registro = new CatPosiciones();
 
         $registro->code        = $posiciones['code'];
@@ -20,7 +20,7 @@ class PosicionesRepository
         return $registro->id_positions;
     }
 
-    public function obtenerListaPosiciones() {
+    public function obtenerListaPosiciones(int $page, int $perPage, string $search) {
         $query = CatPosiciones::select(
             'id_positions',
             'code',
@@ -28,9 +28,15 @@ class PosicionesRepository
             'position_en',
             'slug',
             'active'
-        );
+        )
+        ->where(function ($q) use ($search) {
+            $q->where('code', 'LIKE', "%{$search}%")
+              ->orWhere('position_es', 'LIKE', "%{$search}%")
+              ->orWhere('position_en', 'LIKE', "%{$search}%")
+              ->orWhere('slug', 'LIKE', "%{$search}%");
+        });
         
-        return $query->get();
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function obtenerDetallePosiciones(int $pkPosiciones) {
@@ -50,12 +56,12 @@ class PosicionesRepository
     public function actualizarPosiciones(int $id, array $posiciones) {
         $actualizar = CatPosiciones::findOrFail($id);
 
-            $actualizar->code         = $posiciones['code'];
-            $actualizar->position_es  = $posiciones['position_es'];
-            $actualizar->position_en  = $posiciones['position_en'];
-            $actualizar->slug         = $posiciones['slug'];
+        $actualizar->code         = $posiciones['code'];
+        $actualizar->position_es  = $posiciones['position_es'];
+        $actualizar->position_en  = $posiciones['position_en'];
+        $actualizar->slug         = $posiciones['slug'];
 
-            $actualizar->save();
+        $actualizar->save();
     }
 
     public function cambiarStatusPosiciones(int $pkPosiciones) {

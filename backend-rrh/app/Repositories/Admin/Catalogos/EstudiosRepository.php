@@ -16,15 +16,19 @@ class EstudiosRepository
         return $registro->id_studies;
     }
 
-    public function obtenerListaEstudios() {
-        $query = CatEstudios::select(
-            'id_studies',
-            'studies',
-            'slug'
-        );
+        public function obtenerListaEstudios(int $page, int $perPage, string $search) {
+            $query = CatEstudios::select(
+                'id_studies',
+                'studies',
+                'slug'
+            )
+            ->where(function ($q) use ($search) {
+                $q->where('studies', 'LIKE', "%{$search}%")
+                ->orWhere('slug', 'LIKE', "%{$search}%");
+            });
 
-        return $query->get();
-    }
+            return $query->paginate($perPage, ['*'], 'page', $page);
+        }
 
     public function obtenerDetalleEstudios(int $pkEstudios) {
         $query = CatEstudios::select(

@@ -26,8 +26,17 @@ class EmpresasService
         );
     }
 
-    public function obtenerListaEmpresas() {
-        $empresas = $this->empresasRepository->obtenerListaEmpresas();
+    public function obtenerListaEmpresas(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+
+        $empresas = $this->empresasRepository->obtenerListaEmpresas($page, $perPage, $search);
+
+        $empresas->getCollection()->transform(function ($empresa) {
+            $empresa->estado = $empresa->active ? 'Activo' : 'Inactivo';
+            return $empresa;
+        });
 
         return response()->json(
             [

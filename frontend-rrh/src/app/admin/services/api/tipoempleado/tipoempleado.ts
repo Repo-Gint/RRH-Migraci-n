@@ -7,28 +7,27 @@ import { api } from '../../../../../enviroments/environments';
   providedIn: 'root',
 })
 export class TipoEmpleadoService {
-  constructor (
+  constructor(
     private http: HttpClient
   ) {}
 
   public registrartipoEmpleado(tipoempleados: any): Observable<any> {
-		return this.http.post<any>(`${api}/tipoempleado/registrartipoEmpleado`, tipoempleados);
-	} 
+    return this.http.post<any>(`${api}/tipoempleado/registrartipoEmpleado`, tipoempleados);
+  }
 
-  public obtenerListatipoEmpleado(): Observable<any> {
-  	return this.http.get<any>(`${api}/tipoempleado/obtenerListatipoEmpleado`);
+  public obtenerListatipoEmpleado(paginacion: any): Observable<any> {
+    return this.http.post<any>(`${api}/tipoempleado/obtenerListatipoEmpleado`, paginacion);
   }
 
   public obtenerDetalletipoEmpleado(pkTipoempleado: number): Observable<any> {
-  	return this.http.get<any>(`${api}/tipoempleado/obtenerDetalletipoEmpleado/${pkTipoempleado}`);
+    return this.http.get<any>(`${api}/tipoempleado/obtenerDetalletipoEmpleado/${pkTipoempleado}`);
   }
 
   public actualizartipoEmpleado(tipoempleados: any): Observable<any> {
-  	return this.http.put<any>(`${api}/tipoempleado/actualizartipoEmpleado`, tipoempleados);
+    return this.http.put<any>(`${api}/tipoempleado/actualizartipoEmpleado`, tipoempleados);
   }
 
   public cambiarStatusTipoEmpleado(pkTipoempleado: number): Observable<any> {
-	return this.http.get<any>(`${api}/tipoempleado/cambiarStatusTipoEmpleado/${pkTipoempleado}`)
+    return this.http.get<any>(`${api}/tipoempleado/cambiarStatusTipoEmpleado/${pkTipoempleado}`);
   }
-
 }

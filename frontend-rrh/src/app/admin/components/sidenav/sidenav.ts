@@ -12,6 +12,8 @@ import { RegistrarEstudios } from '../../modules/catalogos/Estudios/registrar-es
 import { RegistrarPosiciones } from '../../modules/catalogos/Posiciones/registrar-posiciones/registrar-posiciones';
 import { RegistrarTipoempleado } from '../../modules/catalogos/TipoEmpleado/registrar-tipoempleado/registrar-tipoempleado';
 import { RegistrarParentezco } from '../../modules/catalogos/Parentezco/registrar-parentezco/registrar-parentezco';
+import { RegistrarComprobanteestudios } from '../../modules/catalogos/ComprobanteEstudios/registrar-comprobanteestudios/registrar-comprobanteestudios';
+import { RegistrarEmpleado } from '../../modules/catalogos/Empleados/registrar-empleado/registrar-empleado';
 
 @Component({
   selector: 'app-sidenav',
@@ -21,13 +23,14 @@ import { RegistrarParentezco } from '../../modules/catalogos/Parentezco/registra
   templateUrl: './sidenav.html',
 })
 export class Sidenav {
-    constructor (
+  isMenuOpen: boolean = false;
+
+  constructor(
     private usuariosService: UsuariosService,
     private modal: ModalService,
     private messages: MessagesService,
     private router: Router
   ) {}
-  isMenuOpen: boolean = true; 
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
@@ -38,7 +41,7 @@ export class Sidenav {
     return true;
   }
 
-  protected cerrarSesion(): void{ 
+  protected cerrarSesion(): void {
     this.messages.mensajeConfirmacionCustom('¿Está seguro de cerrar sesión?', 'question', 'Cerrar sesión'
     ).then(res => {
       if (!res.isConfirmed) return;
@@ -48,18 +51,15 @@ export class Sidenav {
       this.usuariosService.cerrarSesion().subscribe({
         next: (respuesta: any) => {
           this.messages.mensajeGenerico(
-            respuesta.mensaje, 
+            respuesta.mensaje,
             'success',
             'Cerrar sesión',
           );
 
           localStorage.clear();
-
           this.router.navigate(['/login']);
         },
-
         error: (error: any) => {
-
           this.messages.mensajeGenerico(
             error?.error?.mensaje || 'Ocurrió un error al cerrar sesión.',
             'error'
@@ -72,35 +72,53 @@ export class Sidenav {
     });
   }
 
+  protected abrirModalRegistrarEmpleado(): void {
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarEmpleado, { pkEmpleado: null }, 'lg-modal');
+  }
+
   protected abrirModalRegistrarPais(): void {
+    this.isMenuOpen = false;
     this.modal.abrirModalConComponente(RegistrarPais, { pkPaises: null }, 'lg-modal');
   }
 
-  protected abrirModalRegistrarEmpresas():void {
-    this.modal.abrirModalConComponente(RegistrarEmpresas, {pkEmpresas: null}, 'lg-modal');
+  protected abrirModalRegistrarEmpresas(): void {
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarEmpresas, { pkEmpresas: null }, 'lg-modal');
   }
 
   protected abrirModalRegistrarDepartamentos(): void {
-    this.modal.abrirModalConComponente(RegistrarDepartamento, {pkDepartamento: null}, 'lg-modal');
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarDepartamento, { pkDepartamento: null }, 'lg-modal');
   }
 
   protected abrirModalRegistrarEstadoCivil(): void {
-    this.modal.abrirModalConComponente(RegistrarEstadocivil, {pkestadoCivil: null}, 'lg-modal');
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarEstadocivil, { pkestadoCivil: null }, 'lg-modal');
   }
 
   protected abrirModalRegistrarEstudios(): void {
-    this.modal.abrirModalConComponente(RegistrarEstudios, {pkEstudios: null}, 'lg-modal');
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarEstudios, { pkEstudios: null }, 'lg-modal');
   }
 
   protected abrirModalRegistrarPosiciones(): void {
-    this.modal.abrirModalConComponente(RegistrarPosiciones, {pkPosiciones: null}, 'lg-modal');
-  } 
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarPosiciones, { pkPosiciones: null }, 'lg-modal');
+  }
 
   protected abrirModalRegistrarTipoempleado(): void {
-    this.modal.abrirModalConComponente(RegistrarTipoempleado, {pkTipoempleado: null}, 'lg-modal');
-  } 
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarTipoempleado, { pkTipoempleado: null }, 'lg-modal');
+  }
 
   protected abrirModalRegistrarParentezco(): void {
-    this.modal.abrirModalConComponente(RegistrarParentezco, {pkParentezco: null}, 'lg-modal');
-  } 
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarParentezco, { pkParentezco: null }, 'lg-modal');
+  }
+
+  protected abrirModalRegistrarComprobanteEstudios(): void {
+    this.isMenuOpen = false;
+    this.modal.abrirModalConComponente(RegistrarComprobanteestudios, { pkcomprobanteEstudios: null }, 'lg-modal');
+  }
 }

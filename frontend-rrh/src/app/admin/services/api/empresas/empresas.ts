@@ -16,8 +16,8 @@ export class EmpresasService {
         return this.http.post<any>(`${api}/empresas/registrarEmpresas`, empresas);
     }
 
-    public obtenerListaEmpresas(): Observable<any> {
-        return this.http.get<any>(`${api}/empresas/obtenerListaEmpresas`);
+    public obtenerListaEmpresas(paginacion: any): Observable<any> {
+      return this.http.post<any>(`${api}/empresas/obtenerListaEmpresas`, paginacion);
     }
 
     public obtenerDetalleEmpresas(pkEmpresas: number): Observable<any> {

@@ -9,7 +9,7 @@ class ParentezcoService
     protected ParentezcoRepository $parentezcoRepository;
 
     public function __construct(
-        ParentezcoRepository  $parentezcoRepository
+        ParentezcoRepository $parentezcoRepository
     )
     {
         $this->parentezcoRepository = $parentezcoRepository;
@@ -21,19 +21,27 @@ class ParentezcoService
         return response()->json(
             [
                 'pkParentezco' => $pkParentezco,
-                'mensaje'      => 'Se registro correctamente el Parentezco',
+                'mensaje'      => 'Se registró correctamente el Parentesco',
                 'title'        => 'Registro exitoso'
             ]
         );
     }
 
-    public function obtenerListaParentezco() {
-        $parentezco = $this->parentezcoRepository->obtenerListaParentezco();
+    public function obtenerListaParentezco(array $paginacion) {
+        $page       = (int) ($paginacion['page'] ?? 1);
+        $perPage    = (int) ($paginacion['perPage'] ?? 5);
+        $search     = trim((string) ($paginacion['search'] ?? ''));
+        $parentezco = $this->parentezcoRepository->obtenerListaParentezco($page, $perPage, $search);
+
+        $parentezco->getCollection()->transform(function ($item) {
+            $item->estado = $item->active ? 'Activo' : 'Inactivo';
+            return $item;
+        });
 
         return response()->json(
             [
                 'parentezco' => $parentezco,
-                'mensaje'    => 'Se obtuvo la información correctamente de Parentezco'
+                'mensaje'    => 'Se obtuvo la información correctamente de Parentesco'
             ]
         );
     }
@@ -44,7 +52,7 @@ class ParentezcoService
         return response()->json(
             [
                 'parentezco' => $parentezco,
-                'mensaje'    => 'Se ovtuvo el detalle de Parentezco con éxito'
+                'mensaje'    => 'Se obtuvo el detalle de Parentesco con éxito'
             ]
         );
     }
@@ -55,7 +63,7 @@ class ParentezcoService
         return response()->json(
             [
                 'title'   => 'Actualización exitosa',
-                'mensaje' => 'Se actualizo correctamente el Parentezco'
+                'mensaje' => 'Se actualizó correctamente el Parentesco'
             ]
         );
     }
@@ -65,8 +73,8 @@ class ParentezcoService
 
         return response()->json(
             [
-                'title'   => ($status ? 'Activar' : 'Inactivar').' Parentezco',
-                'mensaje' => 'Se '.($status ? 'activo' : 'inactivo').' el Parentezco con éxito'
+                'title'   => ($status ? 'Activar' : 'Inactivar') . ' Parentesco',
+                'mensaje' => 'Se ' . ($status ? 'activó' : 'inactivó') . ' el Parentesco con éxito'
             ]
         );
     }

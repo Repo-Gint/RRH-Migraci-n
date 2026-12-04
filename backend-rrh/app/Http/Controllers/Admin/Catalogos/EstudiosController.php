@@ -35,9 +35,9 @@ class EstudiosController extends Controller
         }
     }
 
-    public function obtenerListaEstudios() {
+    public function obtenerListaEstudios(Request $request) {
         try {
-            return $this->estudiosService->obtenerListaEstudios();
+            return $this->estudiosService->obtenerListaEstudios($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de los Estudios Académicos');
@@ -47,7 +47,7 @@ class EstudiosController extends Controller
                 [
                     'error'   => $error,
                     'mensaje' => 'Ocurrio un error interno'
-                ]
+                ], 500
             );
         }
     }

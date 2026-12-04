@@ -1,0 +1,47 @@
+<div class="modal-content modal-3d-shell border-0 rounded-4 overflow-hidden">
+    <!-- Encabezado Corporativo -->
+    <div class="modal-header modal-header-corporate border-0 py-3 px-4 position-relative overflow-hidden">
+        <div class="w-100 position-relative z-1">
+            <div class="d-flex align-items-center justify-content-between">
+                <h4 class="fw-bold text-white mb-1 fs-5 d-flex align-items-center modal-title-3d">
+                    <i class="bi me-2 modal-title-icon" [ngClass]="icono"></i>
+                    {{ esEdicion ? 'Actualizar' : 'Registrar' }} {{ tituloCatalogo }}
+                </h4>
+                <button type="button" class="btn-close btn-close-white btn-close-3d shadow-none" aria-label="Close" (click)="cerrar.emit()"></button>
+            </div>
+
+            <nav class="d-flex align-items-center gap-2 modal-breadcrumb-3d">
+                <ol class="breadcrumb modal-breadcrumb mb-0 fs-7">
+                    <li class="breadcrumb-item">{{ tituloCatalogo }}</li>
+                    <li class="breadcrumb-item active fw-medium">
+                        {{ esEdicion ? 'Actualizar' : 'Registrar' }} {{ tituloCatalogo }}
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Cuerpo del Formulario (Proyectado desde cada catálogo) -->
+    <div class="modal-body p-4 bg-white">
+        <div class="card modal-form-card rounded-4 shadow-none">
+            <div class="card-body p-4">
+                <ng-content></ng-content>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie del Modal -->
+    <div class="modal-footer modal-footer-3d border-0 bg-light px-4 py-3 d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-modal-cancel px-4 py-2 rounded-3 fw-semibold" (click)="cerrar.emit()">
+            <i class="bi bi-x-lg me-1"></i> Cancelar
+        </button>
+
+        <button *ngIf="!esEdicion" type="button" class="btn btn-modal-primary px-4 py-2 rounded-3 fw-semibold" (click)="registrar.emit()">
+            <i class="bi bi-check-circle-fill me-1"></i> Registrar
+        </button>
+
+        <button *ngIf="esEdicion" type="button" class="btn btn-modal-primary px-4 py-2 rounded-3 fw-semibold" (click)="actualizar.emit()">
+            <i class="bi bi-arrow-repeat me-1"></i> Actualizar
+        </button>
+    </div>
+</div>

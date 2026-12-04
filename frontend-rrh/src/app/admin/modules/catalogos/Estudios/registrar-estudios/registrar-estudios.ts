@@ -1,21 +1,24 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { firstValueFrom } from 'rxjs';
 import { ModalService } from '../../../../services/modal/modal';
 import { MessagesService } from '../../../../services/messages/messages';
 import { EstudiosService } from '../../../../services/api/estudios/estudios';
+import { ModalCatalogoGlobal } from '../../../../components/modal-catalogo-global/modal-catalogo-global';
+
 
 @Component({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, ModalCatalogoGlobal],
   standalone: true,
   selector: 'app-registrar-estudios',
   styleUrl: './registrar-estudios.css',
   templateUrl: './registrar-estudios.html',
 })
-export class RegistrarEstudios {
-  @Input () pkEstudios: any = [];
+export class RegistrarEstudios implements OnInit {
+  @Input() pkEstudios: number | null = null;
 
-  protected formEstudios!: FormGroup
+  protected formEstudios!: FormGroup;
 
   constructor(
     private modal:    ModalService,
@@ -25,32 +28,15 @@ export class RegistrarEstudios {
     private estudios: EstudiosService
   ) {}
 
-  async ngOnInit(): Promise<any> {
+  async ngOnInit(): Promise<void> {
     this.messages.mensajeEsperar();
 
     this.crearFormEstudios();
-    if(this.pkEstudios != null) await this.obtenerDetalleEstudios(this.pkEstudios);
+    if (this.pkEstudios != null) {
+      await this.obtenerDetalleEstudios(this.pkEstudios);
+    }
 
     this.messages.cerrarMensajes();
-  }
-
-  protected campoEsInvalido(nombreCampo: string): boolean {
-    const campo = this.formEstudios.get(nombreCampo);
-    return !!(campo && campo.invalid && (campo.touched || campo.dirty));
-  }
-
-  protected campoEsValido(nombreCampo: string): boolean {
-    const campo = this.formEstudios.get(nombreCampo);
-    return !!(campo && campo.valid && (campo.touched || campo.dirty));
-  }
-
-  protected obtenerMensajeError(nombreCampo: string): string {
-    const campo = this.formEstudios.get(nombreCampo);
-    if (!campo || !campo.errors) return '';
-
-    if (campo.errors['required']) return 'Este campo es obligatorio.';
-    if (campo.errors['pattern']) return 'Contiene caracteres no permitidos.';
-    return 'Campo inválido.';
   }
 
   protected crearFormEstudios(): void {
@@ -60,71 +46,78 @@ export class RegistrarEstudios {
     });
   }
 
-  public async obtenerDetalleEstudios(pkEstudios: number): Promise<any> {
-    return this.estudios.obtenerDetalleEstudios(pkEstudios).toPromise().then(
-      respuesta => {
-        const estudios = respuesta.estudios;
-
-        this.formEstudios.get('studies')?.setValue(estudios.studies);
-        this.formEstudios.get('slug')?.setValue(estudios.slug);
-      }
+  public async obtenerDetalleEstudios(pkEstudios: number): Promise<void> {
+    const respuesta: any = await firstValueFrom(
+      this.estudios.obtenerDetalleEstudios(pkEstudios)
     );
+    const estudios = respuesta.estudios;
+
+    if (estudios) {
+      this.formEstudios.patchValue({
+        studies: estudios.studies,
+        slug:    estudios.slug
+      });
+      this.formEstudios.markAsPristine();
+    }
   }
 
   protected registrarEstudios(): void {
     if (this.formEstudios.invalid) {
+      this.formEstudios.markAllAsTouched();
       this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Campos requeridos');
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con el registro del Estudio?', 'question', 'Registrar Estudio').then(res => {
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con el registro del Estudio?', 'question', 'Registrar Estudio'
+    ).then(async res => {
       if (!res.isConfirmed) return;
       this.messages.mensajeEsperar();
 
-      const estudios: any = this.formEstudios.value;
-
-      this.estudios.registrarEstudios(estudios).toPromise().then(
-        respuesta => {
-          this.pkEstudios = respuesta.pkEstudios;
-          this.ch.markForCheck();
-          this.obtenerDetalleEstudios(respuesta.pkEstudios);
-          this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-        }, error => {
-          this.messages.mensajeGenerico('Ocurrió un error al registrar el Estudio.', 'error');
-        }
-      )
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.estudios.registrarEstudios(this.formEstudios.value)
+        );
+        this.pkEstudios = respuesta.pkEstudios;
+        this.ch.markForCheck();
+        await this.obtenerDetalleEstudios(respuesta.pkEstudios);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('Ocurrió un error al registrar el Estudio.', 'error');
+      }
     });
   }
 
   protected actualizarEstudios(): void {
-    if(this.formEstudios.invalid) {
-      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Los campos requeridos están marcados con un *');
+    if (this.formEstudios.invalid) {
+      this.formEstudios.markAllAsTouched();
+      this.messages.mensajeGenerico('Aún hay campos vacíos o que no cumplen con la estructura correcta.', 'info', 'Campos requeridos');
       return;
     }
 
-    this.messages.mensajeConfirmacionCustom('¿Está seguro de continuar con la actualización del Estado Civil?', 'question', 'Actualizar Estado Civil').then(
-      res => {
-        if(!res.isConfirmed) return;
+    this.messages.mensajeConfirmacionCustom(
+      '¿Está seguro de continuar con la actualización del Estudio?', 'question', 'Actualizar Estudio'
+    ).then(async res => {
+      if (!res.isConfirmed) return;
+      this.messages.mensajeEsperar();
 
-        this.messages.mensajeEsperar();
+      const data = {
+        pkEstudios: this.pkEstudios,
+        estudios:   this.formEstudios.value
+      };
 
-        const data: any = {
-          pkEstudios: this.pkEstudios,
-          estudios: this.formEstudios.value
-        };
-
-        this.estudios.actualizarEstudios(data).toPromise().then(
-          respuesta => {
-            this.obtenerDetalleEstudios(this.pkEstudios);
-            this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
-          }, error => {
-            this.messages.mensajeGenerico('Ocurrió un error al actualizar el estudio.', 'error', 'Error interno');
-          }
-        )
+      try {
+        const respuesta: any = await firstValueFrom(
+          this.estudios.actualizarEstudios(data)
+        );
+        await this.obtenerDetalleEstudios(this.pkEstudios!);
+        this.messages.mensajeGenerico(respuesta.mensaje, 'success', respuesta.title);
+      } catch (error) {
+        this.messages.mensajeGenerico('error', 'error');
       }
-    );
+    });
   }
-  
+
   get cambiosForm(): boolean {
     return this.formEstudios.dirty;
   }
@@ -136,15 +129,10 @@ export class RegistrarEstudios {
     }
 
     this.messages.mensajeConfirmacionCustom(
-      '¿Está seguro de cerrar sin guardar cambios?',
-      'question',
-      'Cancelar registro'
-    ).then(
-      res => {
-        if (!res.isConfirmed) return;
-
-        this.modal.cerrarModal();
-      }
-    )
+      '¿Está seguro de cerrar sin guardar cambios?', 'question', 'Cancelar operación'
+    ).then(res => {
+      if (!res.isConfirmed) return;
+      this.modal.cerrarModal();
+    });
   }
 }

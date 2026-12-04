@@ -1,5 +1,5 @@
 /* sidenav.css */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
 .sidenav-container {
     font-family: "Poppins", sans-serif;
@@ -10,7 +10,7 @@
 }
 
 /* =========================================
-   BOTÓN FLOTANTE
+   BOTÓN FLOTANTE (Estilo Corporativo 3D)
    ========================================= */
 .menu-toggle-btn {
     position: fixed;
@@ -18,46 +18,79 @@
     left: 1.5rem;
     width: 3.5rem;
     height: 3.5rem;
-    background-color: #212529;
+    background: linear-gradient(135deg, #0E7C86 0%, #031A1F 100%);
+    border: 1.5px solid #3AAFB9;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 1050; /* Reducido para no tapar tus modales */
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1050;
+    box-shadow:
+        0 8px 20px rgba(3, 26, 31, 0.45),
+        0 0 14px rgba(58, 175, 185, 0.35),
+        inset 0 1px 0 rgba(221, 247, 248, 0.35);
+    transform-style: preserve-3d;
+    transition: all 0.55s cubic-bezier(0.22, 1.35, 0.36, 1);
 }
 
 .menu-toggle-btn:hover {
-    transform: scale(1.05);
-    background-color: #0d6efd;
+    transform: scale(1.08) translateY(-2px) rotateY(15deg);
+    background: linear-gradient(135deg, #3AAFB9 0%, #064B55 100%);
+    box-shadow:
+        0 12px 26px rgba(6, 75, 85, 0.55),
+        0 0 22px rgba(143, 217, 223, 0.6);
+}
+
+.menu-toggle-btn:active {
+    transform: scale(0.95);
 }
 
 .menu-toggle-btn svg {
-    width: 28px;
-    height: 28px;
-    fill: #ffffff;
+    width: 26px;
+    height: 26px;
+    fill: #DDF7F8;
     position: absolute;
-    transition: all 0.4s ease;
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.hamburger-icon { opacity: 1; transform: rotate(0deg) scale(1); }
-.close-icon { opacity: 0; transform: rotate(-90deg) scale(0); }
+
+.hamburger-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.close-icon {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0);
+}
 
 .nav-checkbox:checked ~ .menu-toggle-btn .hamburger-icon {
-    opacity: 0; transform: rotate(90deg) scale(0);
+    opacity: 0;
+    transform: rotate(180deg) scale(0);
 }
+
 .nav-checkbox:checked ~ .menu-toggle-btn .close-icon {
-    opacity: 1; transform: rotate(0deg) scale(1);
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    fill: #8FD9DF;
 }
+
 .nav-checkbox:checked ~ .menu-toggle-btn {
-    left: 14.5rem;
-    background-color: transparent;
-    box-shadow: none;
+    left: 14.8rem;
+    background: rgba(6, 75, 85, 0.45);
+    border-color: rgba(143, 217, 223, 0.4);
+    box-shadow: 0 4px 12px rgba(3, 26, 31, 0.35);
+    transform: rotateY(360deg);
+}
+
+.nav-checkbox:checked ~ .menu-toggle-btn:hover {
+    background: rgba(14, 124, 134, 0.65);
+    border-color: #8FD9DF;
+    transform: rotateY(360deg) scale(1.08);
 }
 
 /* =========================================
-   EL MENÚ LATERAL
+   EL MENÚ LATERAL (Apertura Puerta 3D)
    ========================================= */
 .sidebar-panel {
     position: fixed;
@@ -65,106 +98,289 @@
     left: 0;
     width: 19rem;
     height: 100vh;
-    background-color: #1e1e2d;
-    z-index: 1040; /* Reducido para respetar modales */
-    transform: translateX(-100%);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-    box-shadow: 10px 0 30px rgba(0,0,0,0.4);
+    background: linear-gradient(175deg, #031A1F 0%, #05353D 52%, #064B55 100%);
+    border-right: 1.5px solid rgba(58, 175, 185, 0.45);
+    z-index: 1040;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transform: perspective(1400px) translateX(-102%) rotateY(-32deg);
+    opacity: 0.4;
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 0.45s ease,
+        box-shadow 0.6s ease;
+    box-shadow: none;
     overflow-y: auto;
-    padding-top: 6rem;
+    overflow-x: hidden;
+    padding-top: 5.5rem;
 }
 
 .nav-checkbox:checked ~ .sidebar-panel {
-    transform: translateX(0);
+    transform: perspective(1400px) translateX(0) rotateY(0deg);
+    opacity: 1;
+    box-shadow:
+        14px 0 38px rgba(3, 26, 31, 0.6),
+        4px 0 18px rgba(14, 124, 134, 0.28);
+}
+
+/* Scrollbar personalizado Teal */
+.sidebar-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-panel::-webkit-scrollbar-track {
+    background: rgba(3, 26, 31, 0.4);
+}
+
+.sidebar-panel::-webkit-scrollbar-thumb {
+    background: rgba(58, 175, 185, 0.45);
+    border-radius: 10px;
+}
+
+.sidebar-panel::-webkit-scrollbar-thumb:hover {
+    background: #8FD9DF;
 }
 
 /* =========================================
-   DISEÑO INTERNO DEL MENÚ (Estrictamente encapsulado)
+   TARJETA DE MARCA / HEADER DEL SIDEBAR
    ========================================= */
 .sidebar-panel .sidebar-brand-fig {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
+    gap: 0.45rem;
+    margin: 0 1.2rem 1.5rem 1.2rem;
+    padding: 1.25rem 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(14, 124, 134, 0.25) 0%, rgba(3, 26, 31, 0.65) 100%);
+    border: 1px solid rgba(58, 175, 185, 0.4);
+    box-shadow:
+        0 10px 22px -6px rgba(3, 26, 31, 0.55),
+        inset 0 1px 0 rgba(221, 247, 248, 0.2);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
 }
+
+.sidebar-panel .sidebar-brand-fig:hover {
+    transform: translateY(-2px) rotateX(4deg);
+    border-color: #8FD9DF;
+}
+
+.sidebar-panel .sidebar-brand-fig::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(143, 217, 223, 0.18), transparent);
+    transform: rotate(25deg);
+    animation: brandSheen 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes brandSheen {
+    0%, 65% { left: -60%; }
+    100%    { left: 140%; }
+}
+
 .sidebar-panel .codepen-logo {
     width: 3rem;
     height: 3rem;
-    filter: invert(1);
+    filter: invert(1) drop-shadow(0 2px 8px rgba(58, 175, 185, 0.55));
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+.sidebar-panel .sidebar-brand-fig:hover .codepen-logo {
+    transform: rotateY(180deg) scale(1.08);
+}
+
 .sidebar-panel .sidebar-brand-fig p {
     margin: 0;
     text-align: center;
 }
-.sidebar-panel .user-id { font-size: 1.1rem; font-weight: 600; color: #ffffff; }
-.sidebar-panel .user-role { font-size: 0.8rem; color: #a1a5b7; }
 
-.sidebar-panel .sidebar__wrapper { padding: 0 1.2rem; }
+.sidebar-panel .user-id {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-panel .user-role {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #8FD9DF;
+    background: rgba(14, 124, 134, 0.3);
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(143, 217, 223, 0.3);
+    margin-top: 0.25rem !important;
+}
+
+/* =========================================
+   ENCABEZADOS Y ENLACES CON ELEVACIÓN 3D
+   ========================================= */
+.sidebar-panel .sidebar__wrapper {
+    padding: 0 1.1rem;
+    transform-style: preserve-3d;
+}
+
 .sidebar-panel .item--heading {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     font-weight: 700;
-    color: #494b74;
-    margin: 1.5rem 0 0.5rem 0.5rem;
-    letter-spacing: 1px;
+    color: #3AAFB9;
+    margin: 1.4rem 0 0.5rem 0.5rem;
+    letter-spacing: 1.4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-panel .item--heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(58, 175, 185, 0.4), transparent);
 }
 
 .sidebar-panel .sidebar__link {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.8rem 1rem;
-    border-radius: 0.5rem;
-    color: #a1a5b7;
+    gap: 0.95rem;
+    padding: 0.78rem 1rem;
+    border-radius: 0.75rem;
+    color: rgba(221, 247, 248, 0.78);
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
     position: relative;
     overflow: hidden;
+    border: 1px solid transparent;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.28s ease,
+        color 0.25s ease;
 }
-.sidebar-panel .sidebar__link .icon { 
-    font-size: 1.3rem; 
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
-}
-.sidebar-panel .sidebar__link .text { 
-    font-size: 0.95rem; 
-    font-weight: 500; 
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
-}
-.sidebar-panel .sidebar__link .arrow { transition: transform 0.3s ease; }
 
-.sidebar-panel .sidebar__link:hover, 
-.sidebar-panel .sidebar__link[aria-expanded="true"] {
-    background-color: rgba(255, 255, 255, 0.05);
+/* Barra luminosa izquierda 3D */
+.sidebar-panel .sidebar__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3.5px;
+    border-radius: 0 4px 4px 0;
+    background: #8FD9DF;
+    box-shadow: 0 0 10px #3AAFB9;
+    transform: scaleY(0);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sidebar-panel .sidebar__link .icon,
+.sidebar-panel .sidebar__link i:first-child {
+    font-size: 1.22rem;
+    color: #3AAFB9;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+.sidebar-panel .sidebar__link .text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+.sidebar-panel .sidebar__link .arrow {
+    font-size: 0.8rem;
+    color: #8FD9DF;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hover y Estado Activo / Expandido */
+.sidebar-panel .sidebar__link:hover,
+.sidebar-panel .sidebar__link[aria-expanded="true"],
+.sidebar-panel .sidebar__link.active {
+    background: linear-gradient(90deg, rgba(14, 124, 134, 0.34) 0%, rgba(6, 75, 85, 0.14) 100%);
+    border-color: rgba(58, 175, 185, 0.38);
     color: #ffffff;
+    transform: translateX(4px) translateZ(8px);
+    box-shadow: 0 6px 16px -4px rgba(3, 26, 31, 0.45);
 }
-.sidebar-panel .sidebar__link:hover .text, 
-.sidebar-panel .sidebar__link:hover .icon {
-    transform: translateX(6px);
+
+.sidebar-panel .sidebar__link:hover::before,
+.sidebar-panel .sidebar__link[aria-expanded="true"]::before,
+.sidebar-panel .sidebar__link.active::before {
+    transform: scaleY(1);
 }
+
+.sidebar-panel .sidebar__link:hover .icon,
+.sidebar-panel .sidebar__link:hover i:first-child,
+.sidebar-panel .sidebar__link[aria-expanded="true"] .icon,
+.sidebar-panel .sidebar__link[aria-expanded="true"] i:first-child {
+    color: #8FD9DF;
+    transform: translateX(4px) scale(1.14) rotateY(18deg);
+}
+
+.sidebar-panel .sidebar__link:hover .text {
+    transform: translateX(5px);
+}
+
 .sidebar-panel .sidebar__link[aria-expanded="true"] .arrow {
     transform: rotate(180deg);
 }
 
+/* =========================================
+   SUB-MENÚS Y ACORDEÓN ANIDADO
+   ========================================= */
 .sidebar-panel .dropdown-container {
-    padding-left: 2.8rem;
-    margin-top: 0.2rem;
+    padding-left: 1.5rem;
+    margin: 0.2rem 0 0.4rem 0.9rem;
+    border-left: 1.5px solid rgba(58, 175, 185, 0.32);
 }
+
 .sidebar-panel .sub-link {
-    display: block;
-    color: #7e8299;
-    font-size: 0.85rem;
-    padding: 0.5rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(221, 247, 248, 0.68);
+    font-size: 0.84rem;
+    padding: 0.52rem 0.75rem;
     text-decoration: none;
     cursor: pointer;
-    border-radius: 0.3rem;
-    transition: color 0.3s ease;
+    border-radius: 0.55rem;
+    margin-bottom: 0.15rem;
+    transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 0.2s ease,
+        background-color 0.2s ease;
 }
-.sidebar-panel .sub-link:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.02);
+
+.sidebar-panel .sub-link i {
+    color: #3AAFB9;
+    transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.sidebar-panel .sub-link:hover,
+.sidebar-panel .sub-link[aria-expanded="true"] {
+    color: #DDF7F8;
+    background-color: rgba(58, 175, 185, 0.15);
+    transform: translateX(5px);
+}
+
+.sidebar-panel .sub-link:hover i {
+    color: #8FD9DF;
+    transform: scale(1.15);
+}
+
+.sidebar-panel .sub-link[aria-expanded="true"] .bi-chevron-down {
+    transform: rotate(180deg);
 }
 
 /* =========================================
@@ -172,21 +388,29 @@
    ========================================= */
 .sidebar-panel .link--logout {
     margin-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    border-radius: 0;
-    padding-top: 1rem;
+    border-top: 1px solid rgba(58, 175, 185, 0.2);
+    border-radius: 0.75rem;
+    padding-top: 0.85rem;
 }
+
+.sidebar-panel .link--logout::before {
+    background: #ff5252;
+    box-shadow: 0 0 10px rgba(255, 82, 82, 0.7);
+}
+
 .sidebar-panel .link--logout:hover {
-    background-color: rgba(220, 53, 69, 0.1) !important;
+    background: linear-gradient(90deg, rgba(220, 53, 69, 0.22) 0%, rgba(220, 53, 69, 0.06) 100%) !important;
+    border-color: rgba(255, 82, 82, 0.4) !important;
 }
+
 .sidebar-panel .link--logout:hover .icon,
 .sidebar-panel .link--logout:hover .text {
-    color: #ff5252 !important;
-    transform: translateX(6px);
+    color: #ff6b6b !important;
+    transform: translateX(5px);
 }
 
 /* =========================================
-   EFECTO BACKDROP
+   EFECTO BACKDROP (Igual al original)
    ========================================= */
 .backdrop {
     position: fixed;
@@ -196,7 +420,7 @@
     height: 100vh;
     background-color: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(3px);
-    z-index: 1030; /* Debe quedar detrás del sidebar (1040) y de los modales (1060+) */
+    z-index: 1030;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease;
@@ -208,21 +432,49 @@
 }
 
 /* =========================================
-   ANIMACIONES DE APARICIÓN
+   ANIMACIONES DE APARICIÓN EN CASCADA 3D
    ========================================= */
+.nav-checkbox:checked ~ .sidebar-panel .sidebar-brand-fig {
+    animation: flipCardIn3D 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) 0.1s both;
+}
+
 .nav-checkbox:checked ~ .sidebar-panel .sidebar__item,
 .nav-checkbox:checked ~ .sidebar-panel .sidebar__link {
-    animation: slideInRight 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    animation: slideDepthIn3D 0.45s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
     opacity: 0;
 }
-.sidebar-panel .sidebar__link:nth-child(1) { animation-delay: 0.1s; }
-.sidebar-panel .sidebar__link:nth-child(2) { animation-delay: 0.15s; }
-.sidebar-panel .sidebar__link:nth-child(3) { animation-delay: 0.2s; }
-.sidebar-panel .sidebar__link:nth-child(4) { animation-delay: 0.25s; }
-.sidebar-panel .sidebar__link:nth-child(5) { animation-delay: 0.3s; }
-.sidebar-panel .sidebar__footer { opacity: 0; animation: slideInRight 0.5s ease forwards 0.35s; }
 
-@keyframes slideInRight {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
+.sidebar-panel .sidebar__wrapper > *:nth-child(1)  { animation-delay: 0.12s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(2)  { animation-delay: 0.16s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(3)  { animation-delay: 0.20s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(4)  { animation-delay: 0.24s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(6)  { animation-delay: 0.28s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(8)  { animation-delay: 0.32s; }
+.sidebar-panel .sidebar__wrapper > *:nth-child(10) { animation-delay: 0.36s; }
+
+.sidebar-panel .sidebar__footer {
+    opacity: 0;
+    animation: slideDepthIn3D 0.5s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 0.4s;
+}
+
+@keyframes flipCardIn3D {
+    0% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(-25deg) translateY(-15px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0deg) translateY(0) scale(1);
+    }
+}
+
+@keyframes slideDepthIn3D {
+    0% {
+        opacity: 0;
+        transform: perspective(800px) translateX(-24px) rotateY(-20deg);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(800px) translateX(0) rotateY(0deg);
+    }
 }

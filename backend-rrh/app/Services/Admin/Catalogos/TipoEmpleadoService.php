@@ -27,13 +27,22 @@ class TipoEmpleadoService
         );
     }
 
-    public function obtenerListatipoEmpleado() {
-        $tipoempleado = $this->tipoEmpleadoRepository->obtenerListatipoEmpleado();
+    public function obtenerListatipoEmpleado(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+
+        $tipoempleado = $this->tipoEmpleadoRepository->obtenerListatipoEmpleado($page, $perPage, $search);
+
+        $tipoempleado->getCollection()->transform(function ($item) {
+            $item->estado = $item->active ? 'Activo' : 'Inactivo';
+            return $item;
+        });
 
         return response()->json(
             [
                 'tipoempleado' => $tipoempleado,
-                'mensaje'      => 'Se obtuvo la información correctamente de tipo empelado'
+                'mensaje'      => 'Se obtuvo la información correctamente de tipo empleado'
             ]
         );
     }

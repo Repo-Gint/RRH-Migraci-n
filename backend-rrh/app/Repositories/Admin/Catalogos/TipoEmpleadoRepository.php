@@ -18,15 +18,18 @@ class TipoEmpleadoRepository
         return $registro->id_type_employee;
     }
 
-    public function obtenerListatipoEmpleado() {
-        $query = CatTipoEmpleado::select(
+    public function obtenerListatipoEmpleado(int $page, int$perPage, string $search) {$query = CatTipoEmpleado::select(
             'id_type_employee',
             'type_employee',
             'slug',
             'active'
-        );
+        )
+        ->where(function ($q) use ($search) {
+            $q->where('type_employee', 'LIKE', "\%{$search}%")
+              ->orWhere('slug', 'LIKE', "%{$search}%");
+        });
 
-        return $query->get();
+        return $query->paginate($perPage, ['*'], 'page',$page);
     }
 
     public function obtenerDetalletipoEmpleado(int $pkTipoempleado) {

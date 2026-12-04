@@ -16,14 +16,18 @@ class EstadoCivilRepository
         return $registro->id_marital_status;
     }
 
-    public function obtenerListaestadoCivil() {
+    public function obtenerListaestadoCivil(int $page, int $perPage, string $search) {
         $query = CatEstadoCivil::select(
             'id_marital_status',
             'status',
             'slug'
-        );
+        )
+        ->where(function ($q) use ($search) {
+            $q->where('status', 'LIKE', "%{$search}%")
+              ->orWhere('slug', 'LIKE', "%{$search}%");
+        });
 
-        return $query->get();
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function obtenerDetalleestadoCivil(int $pkestadoCivil) {
@@ -38,11 +42,11 @@ class EstadoCivilRepository
     }
 
     public function actualizarestadoCivil(int $id, array $estadocivil) {
-        $actulizar = CatEstadoCivil::findOrFail($id);
+        $actualizar = CatEstadoCivil::findOrFail($id);
 
-        $actulizar->status = $estadocivil['status'];
-        $actulizar->slug   = $estadocivil['slug'];
+        $actualizar->status = $estadocivil['status'];
+        $actualizar->slug   = $estadocivil['slug'];
 
-        $actulizar->save();
+        $actualizar->save();
     }
 }

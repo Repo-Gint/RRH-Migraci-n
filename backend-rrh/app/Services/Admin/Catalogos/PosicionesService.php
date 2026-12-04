@@ -27,8 +27,11 @@ class PosicionesService
         );
     }
 
-    public function obtenerListaPosiciones() {
-        $posiciones = $this->posicionesRepository->obtenerListaPosiciones();
+    public function obtenerListaPosiciones(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+        $posiciones = $this->posicionesRepository->obtenerListaPosiciones($page, $perPage, $search);
 
         return response()->json(
             [

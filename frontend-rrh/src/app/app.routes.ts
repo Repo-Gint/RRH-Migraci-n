@@ -1,21 +1,10 @@
-
 import { Routes } from '@angular/router';
-import { Login } from './auth/login/login';
-import { Home } from './admin/home/home';
 import { AuthGuard } from './guards/admin-auth-guard-guard';
-import { ConsultarPais } from './admin/modules/catalogos/Pais/consultar-pais/consultar-pais';
-import { ConsultarEmpresas } from './admin/modules/catalogos/Empresas/consultar-empresas/consultar-empresas';
-import { ConsultarDepartamentos } from './admin/modules/catalogos/Departamentos/consultar-departamentos/consultar-departamentos';
-import { ConsultarEstadocivil } from './admin/modules/catalogos/EstadoCivil/consultar-estadocivil/consultar-estadocivil';
-import { ConsultarEstudios } from './admin/modules/catalogos/Estudios/consultar-estudios/consultar-estudios';
-import { ConsultarPosiciones } from './admin/modules/catalogos/Posiciones/consultar-posiciones/consultar-posiciones';
-import { ConsultarTipoempleado } from './admin/modules/catalogos/TipoEmpleado/consultar-tipoempleado/consultar-tipoempleado';
-import { ConsultarParentezco } from './admin/modules/catalogos/Parentezco/consultar-parentezco/consultar-parentezco';
 
 export const routes: Routes = [
   {
     path: 'login',
-    component: Login
+    loadComponent: () => import('./auth/login/login').then(m => m.Login)
   },
   {
     path: '',
@@ -24,48 +13,59 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    component: Home,
+    loadComponent: () => import('./admin/home/home').then(m => m.Home),
     canActivate: [AuthGuard],
     canActivateChild: [AuthGuard],
     children: [
       {
-				path: 'consulta-pais',
-				component: 	ConsultarPais
-			},
-
+        path: 'consulta-pais',
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Pais/consultar-pais/consultar-pais').then(m => m.ConsultarPais)
+      },
       {
         path: 'consulta-empresas',
-        component: ConsultarEmpresas
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Empresas/consultar-empresas/consultar-empresas').then(m => m.ConsultarEmpresas)
       },
-
       {
         path: 'consulta-departamentos',
-        component: ConsultarDepartamentos
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Departamentos/consultar-departamentos/consultar-departamentos').then(m => m.ConsultarDepartamentos)
       },
-
       {
         path: 'consulta-estadocivil',
-        component: ConsultarEstadocivil
+        loadComponent: () =>
+          import('./admin/modules/catalogos/EstadoCivil/consultar-estadocivil/consultar-estadocivil').then(m => m.ConsultarEstadocivil)
       },
-
       {
         path: 'consulta-estudios',
-        component: ConsultarEstudios
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Estudios/consultar-estudios/consultar-estudios').then(m => m.ConsultarEstudios)
       },
-
       {
         path: 'consulta-posiciones',
-        component: ConsultarPosiciones
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Posiciones/consultar-posiciones/consultar-posiciones').then(m => m.ConsultarPosiciones)
       },
-
       {
         path: 'consulta-tipoempleado',
-        component: ConsultarTipoempleado
+        loadComponent: () =>
+          import('./admin/modules/catalogos/TipoEmpleado/consultar-tipoempleado/consultar-tipoempleado').then(m => m.ConsultarTipoempleado)
       },
-
       {
         path: 'consulta-parentezco',
-        component: ConsultarParentezco
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Parentezco/consultar-parentezco/consultar-parentezco').then(m => m.ConsultarParentezco)
+      },
+      {
+        path: 'consulta-comprobanteestudios',
+        loadComponent: () =>
+          import('./admin/modules/catalogos/ComprobanteEstudios/consultar-comprobantesestudios/consultar-comprobantesestudios').then(m => m.ConsultarComprobantesestudios)
+      },
+      {
+        path: 'consultar-empleado',
+        loadComponent: () =>
+          import('./admin/modules/catalogos/Empleados/consultar-empleado/consultar-empleado').then(m => m.ConsultarEmpleado)
       }
     ]
   },

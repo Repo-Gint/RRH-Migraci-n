@@ -15,8 +15,8 @@ export class PosicionesService {
 		return this.http.post<any>(`${api}/posiciones/registrarPosiciones`, posiciones);
 	} 
 
-  public obtenerListaPosiciones(): Observable<any> {
-  	return this.http.get<any>(`${api}/posiciones/obtenerListaPosiciones`);
+  public obtenerListaPosiciones(paginacion: any): Observable<any> {
+    return this.http.post<any>(`${api}/posiciones/obtenerListaPosiciones`, paginacion);
   }
 
   public obtenerDetallePosiciones(pkPosiciones: number): Observable<any> {

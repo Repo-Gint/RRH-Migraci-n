@@ -3,7 +3,6 @@
 namespace App\Repositories\Admin\Catalogos;
 
 use App\Models\TblEmpresas;
-use Illuminate\Support\Facades\DB;
 
 class EmpresasRepository
 {
@@ -25,29 +24,32 @@ class EmpresasRepository
         return $registro->id_companies;
     }
 
-    public function obtenerListaEmpresas() {
-        $query = TblEmpresas::select(
-            'tbl_companies.id_companies', 
-            'tbl_companies.id_country',   
-            'tbl_countries.country', 
-            'tbl_companies.acronym',  
-            'tbl_companies.name', 
-            'tbl_companies.address',  
-            'tbl_companies.phone',    
-            'tbl_companies.state',    
-            'tbl_companies.municipality', 
-            'tbl_companies.towns', 
-            'tbl_companies.active',
-            DB::raw("
-                CASE
-                    WHEN tbl_companies.active = 1 THEN 'Activo'
-                    ELSE 'Inactivo'
-                END as estado
-            ") 
+    public function obtenerListaEmpresas(int $page, int$perPage, string $search) {$query = TblEmpresas::select(
+            'tbl_companies.id_companies',
+            'tbl_companies.id_country',
+            'tbl_countries.country',
+            'tbl_companies.acronym',
+            'tbl_companies.name',
+            'tbl_companies.address',
+            'tbl_companies.phone',
+            'tbl_companies.state',
+            'tbl_companies.municipality',
+            'tbl_companies.towns',
+            'tbl_companies.active'
         )
-        ->join('tbl_countries', 'tbl_countries.id_country', '=', 'tbl_companies.id_country'); 
+        ->join('tbl_countries', 'tbl_countries.id_country', '=', 'tbl_companies.id_country')
+        ->where(function ($q) use ($search) {
+            $q->where('tbl_companies.name', 'LIKE', "\%{$search}%")
+              ->orWhere('tbl_companies.acronym', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_companies.address', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_companies.municipality', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_companies.state', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_companies.towns', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_companies.phone', 'LIKE', "%{$search}%")
+              ->orWhere('tbl_countries.country', 'LIKE', "%{$search}%");
+        });
 
-        return $query->get();
+        return $query->paginate($perPage, ['*'], 'page',$page);
     }
 
     public function obtenerDetalleEmpresa(int $pkEmpresa) {

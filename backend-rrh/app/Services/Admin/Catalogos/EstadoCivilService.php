@@ -27,13 +27,17 @@ class EstadoCivilService
         );
     }
 
-    public function obtenerListaestadoCivil() {
-        $estadocivil = $this->estadoCivilRepository->obtenerListaestadoCivil();
+    public function obtenerListaestadoCivil(array $paginacion) {
+        $page    = (int) ($paginacion['page'] ?? 1);
+        $perPage = (int) ($paginacion['perPage'] ?? 5);
+        $search  = trim((string) ($paginacion['search'] ?? ''));
+
+        $estadocivil = $this->estadoCivilRepository->obtenerListaestadoCivil($page, $perPage, $search);
 
         return response()->json(
             [
                 'estadocivil' => $estadocivil,
-                'mensaje'     => 'Se obtuvo la información correctamente de el Estado Civil'
+                'mensaje'     => 'Se obtuvo la información correctamente del Estado Civil'
             ]
         );
     }

@@ -17,14 +17,18 @@ class ParentezcoRepository
         return $registro->id_relationships;
     }
 
-    public function obtenerListaParentezco() {
+    public function obtenerListaParentezco(int $page, int $perPage, string $search) {
         $query = CatParentezco::select(
             'id_relationships',
             'relationships',
             'slug'
-        );
+        )
+        ->where(function ($q) use ($search) {
+            $q->where('relationships', 'LIKE', "%{$search}%")
+              ->orWhere('slug', 'LIKE', "%{$search}%");
+        });
 
-        return $query->get();
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function obtenerDetalleParentezco(int $pkParentezco) {

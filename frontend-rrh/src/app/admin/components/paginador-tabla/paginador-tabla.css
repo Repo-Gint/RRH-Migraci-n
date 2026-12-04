@@ -1,0 +1,22 @@
+.fs-7 {
+    font-size: 0.85rem;
+}
+
+.btn-page-number {
+    background-color: #DDF7F8;
+    color: #064B55;
+    border: 1px solid #8FD9DF;
+    transition: all 0.2s ease;
+}
+
+.btn-page-number:hover {
+    background-color: #8FD9DF;
+    color: #031A1F;
+}
+
+.page-item.active .btn-page-number {
+    background: linear-gradient(135deg, #0E7C86 0%, #064B55 100%);
+    color: #ffffff;
+    border-color: #064B55;
+    box-shadow: 0 4px 10px rgba(6, 75, 85, 0.25);
+}

@@ -35,9 +35,9 @@ class PoisicionesController extends Controller
         }
     }
 
-    public function obtenerListaPosiciones() {
+    public function obtenerListaPosiciones(Request $request) {
         try{
-            return $this->posicionesService->obtenerListaPosiciones();
+            return $this->posicionesService->obtenerListaPosiciones($request->all());
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al obtener información de las Posiciones');

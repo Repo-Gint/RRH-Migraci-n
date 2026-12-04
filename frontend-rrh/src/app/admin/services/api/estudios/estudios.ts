@@ -15,8 +15,8 @@ export class EstudiosService {
 		return this.http.post<any>(`${api}/estudios/registrarEstudios`, estudios);
 	} 
 
-  public obtenerListaEstudios(): Observable<any> {
-  	return this.http.get<any>(`${api}/estudios/obtenerListaEstudios`);
+  public obtenerListaEstudios(paginacion: any): Observable<any> {
+    return this.http.post<any>(`${api}/estudios/obtenerListaEstudios`, paginacion);
   }
 
   public obtenerDetalleEstudios(pkEstudios: number): Observable<any> {

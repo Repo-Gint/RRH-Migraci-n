@@ -112,6 +112,7 @@ class UsuariosController extends Controller
             }
         }
 
+        
     public function cerrarSesion(Request $request)
     {
         try {
@@ -119,7 +120,7 @@ class UsuariosController extends Controller
         } catch (\Throwable $error) {
             Log::alert('*********************************************');
             Log::alert('Error al cerrar sesión');
-            Log::alert($error->getMessage());
+            Log::alert($error);
 
             return response()->json([
                 'mensaje' => 'Ocurrió un error interno'
@@ -127,11 +128,18 @@ class UsuariosController extends Controller
         }
     }
 
-    public function obtenerPermisosUsuarioActual(Request $request) {
-    try {
-        return $this->usuariosService->obtenerPermisosUsuarioActual($request);
+    public function obtenerPermisosUsuarioActual(Request $request) 
+    {
+        try {
+            return $this->usuariosService->obtenerPermisosUsuarioActual($request);
     } catch (\Throwable $error) {
-        return response()->json(['mensaje' => 'Ocurrió un error interno'], 500);
+            Log::alert('*********************************************');
+            Log::alert('Error obtener Permisos de Usuario');
+            Log::alert($error->getMessage());
+
+            return response()->json([
+                'mensaje' => 'Ocurrió un error interno'
+            ], 500);
     }
 }
 }

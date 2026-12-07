@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, CanActivateChild, Router } from '@angular/router';
-import { ModalService } from '../admin/services/modal/modal';
 import { MessagesService } from '../admin/services/messages/messages';
 
 @Injectable({

@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Session } from './session';
+import { Inactivity } from './inactivity';
 
-describe('Session', () => {
-  let service: Session;
+describe('Inactivity', () => {
+  let service: Inactivity;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Session);
+    service = TestBed.inject(Inactivity);
   });
 
   it('should be created', () => {

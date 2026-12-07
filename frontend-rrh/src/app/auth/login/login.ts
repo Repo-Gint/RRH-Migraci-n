@@ -5,7 +5,6 @@ import { Router } from '@angular/router';
 import { MessagesService } from '../../admin/services/messages/messages';
 import { LoginService } from '../services/login';
 
-
 declare const window: any;
 
 @Component({
@@ -70,10 +69,7 @@ export class Login implements OnInit, AfterViewInit {
     this.loginService.login(credenciales).toPromise().then(
       (respuesta: any) => {
         if(respuesta.success === 204 || respuesta.success === false) {
-          this.messages.mensajeGenerico(
-            respuesta.mensaje, 
-            'warning', 
-            respuesta.title
+          this.messages.mensajeGenerico(respuesta.mensaje, 'warning', respuesta.title
           );
           return;
         }
@@ -92,9 +88,7 @@ export class Login implements OnInit, AfterViewInit {
       },
       error => {
         this.messages.cerrarMensajes();
-        this.messages.mensajeGenerico(
-          'Ocurrio un error al Iniciar Sesión',
-          'error'
+        this.messages.mensajeGenerico('Ocurrio un error al Iniciar Sesión', 'error'
         );
       }
     );

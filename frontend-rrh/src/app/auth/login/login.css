@@ -2,12 +2,22 @@
     box-sizing: border-box;
 }
 
-/* Agrega esto al inicio de tu CSS */
+@property --border-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+
 .login-wrapper {
     min-height: 100vh;
     display: grid;
     place-items: center;
-    background: #121921; /* ESTO ARREGLA EL FONDO BLANCO */
+    background-color: #041d22;
+    background-image:
+        radial-gradient(circle at 35% 45%, rgba(13, 148, 136, 0.16) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%232dd4bf' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='0.14'%3E%3Cg opacity='0.45'%3E%3Cline x1='55' y1='55' x2='135' y2='105'/%3E%3Cline x1='135' y1='105' x2='205' y2='50'/%3E%3Cline x1='55' y1='55' x2='50' y2='175'/%3E%3Cline x1='135' y1='105' x2='145' y2='205'/%3E%3Cline x1='205' y1='50' x2='215' y2='165'/%3E%3Cline x1='50' y1='175' x2='145' y2='205'/%3E%3Cline x1='145' y1='205' x2='215' y2='165'/%3E%3C/g%3E%3Cg transform='translate(55,55)'%3E%3Ccircle r='24' fill='%23041d22'/%3E%3Crect x='-9' y='-11' width='18' height='22' rx='2'/%3E%3Cpath d='M-5 -5l2 2 3-3M2 -4h4M-5 1h10M-5 6h7'/%3E%3C/g%3E%3Cg transform='translate(205,50)'%3E%3Ccircle r='22' fill='%23041d22'/%3E%3Crect x='-9' y='-9' width='14' height='18' rx='1.5'/%3E%3Cpath d='M-5 -12h11a1.5 1.5 0 0 1 1.5 1.5V6M-5 -4h6M-5 0h6M-5 4h4'/%3E%3C/g%3E%3Cg transform='translate(135,105)'%3E%3Ccircle r='20' fill='%23041d22'/%3E%3Cpath d='M0 -9a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 0 -9zM-2.5 7h5M-1.5 10h3'/%3E%3C/g%3E%3Cg transform='translate(50,175)'%3E%3Ccircle r='20' fill='%23041d22'/%3E%3Ccircle cx='0' cy='-5' r='4.5'/%3E%3Cpath d='M-8 9c0-4.5 3.5-7 8-7s8 2.5 8 7'/%3E%3C/g%3E%3Cg transform='translate(145,205)'%3E%3Ccircle r='21' fill='%23041d22'/%3E%3Cpath d='M-10 -6h6l2 2.5h12v11.5h-20z'/%3E%3C/g%3E%3Cg transform='translate(215,165)'%3E%3Ccircle r='24' fill='%23041d22'/%3E%3Ccircle cx='-5' cy='-4' r='5'/%3E%3Ccircle cx='-5' cy='-4' r='1.5'/%3E%3Ccircle cx='6' cy='5' r='6'/%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-size: cover, 260px 260px;
     margin: 0;
     font-family: system-ui, -apple-system, sans-serif;
     width: 100%;
@@ -15,41 +25,22 @@
     overflow: hidden;
 }
 
-:root {
-    --cord: hsl(210, 0%, calc((40 + (var(--on, 0) * 50)) * 1%));
-    --opening: hsl(50, calc((10 + (var(--on, 0) * 80)) * 1%), calc((20 + (var(--on, 0) * 70)) * 1%));
-    --feature: #0a0a0a;
-    --accent: 210;
-    --tongue: #e06952;
-    --base-top: hsl(var(--accent), 0%, calc((40 + (var(--on, 0) * 40)) * 1%));
-    --base-side: hsl(var(--accent), 0%, calc((20 + (var(--on, 0) * 40)) * 1%));
-    --post: hsl(var(--accent), 0%, calc((20 + (var(--on, 0) * 40)) * 1%));
-    --b-1: hsla(45, calc((0 + (var(--on, 0) * 0)) * 1%), calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
-    --b-2: hsla(45, calc((0 + (var(--on, 0) * 0)) * 1%), calc((20 + (var(--on, 0) * 30)) * 1%), 0.25);
-    --b-3: hsla(45, calc((0 + (var(--on, 0) * 0)) * 1%), calc((20 + (var(--on, 0) * 30)) * 1%), 0.5);
-    --b-4: hsla(45, calc((0 + (var(--on, 0) * 0)) * 1%), calc((20 + (var(--on, 0) * 30)) * 1%), 0.25);
-    --l-1: hsla(45, calc((0 + (var(--on, 0) * 20)) * 1%), calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
-    --l-2: hsla(45, calc((0 + (var(--on, 0) * 20)) * 1%), calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
-    --shade-hue: 320;
-    --t-1: hsl(var(--shade-hue), calc((0 + (var(--on, 0) * 20)) * 1%), calc((30 + (var(--on, 0) * 60)) * 1%));
-    --t-2: hsl(var(--shade-hue), calc((0 + (var(--on, 0) * 20)) * 1%), calc((20 + (var(--on, 0) * 35)) * 1%));
-    --t-3: hsl(var(--shade-hue), calc((0 + (var(--on, 0) * 20)) * 1%), calc((10 + (var(--on, 0) * 20)) * 1%));
-    --glow-color: hsl(320, 40%, 45%);
-    --glow-color-dark: hsl(320, 40%, 35%);
-}
-
-/* Reemplazamos 'body' por ':host' para encapsular la vista de Angular */
-:host {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #121921;
-    margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    width: 100%;
+.login-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%235eead4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='0.35'%3E%3Cline x1='55' y1='55' x2='135' y2='105'/%3E%3Cline x1='135' y1='105' x2='205' y2='50'/%3E%3Cline x1='55' y1='55' x2='50' y2='175'/%3E%3Cline x1='135' y1='105' x2='145' y2='205'/%3E%3Cline x1='205' y1='50' x2='215' y2='165'/%3E%3Cline x1='50' y1='175' x2='145' y2='205'/%3E%3Cline x1='145' y1='205' x2='215' y2='165'/%3E%3C/g%3E%3Cg transform='translate(55,55)'%3E%3Ccircle r='24' fill='%23041d22'/%3E%3Crect x='-9' y='-11' width='18' height='22' rx='2'/%3E%3Cpath d='M-5 -5l2 2 3-3M2 -4h4M-5 1h10M-5 6h7'/%3E%3C/g%3E%3Cg transform='translate(205,50)'%3E%3Ccircle r='22' fill='%23041d22'/%3E%3Crect x='-9' y='-9' width='14' height='18' rx='1.5'/%3E%3Cpath d='M-5 -12h11a1.5 1.5 0 0 1 1.5 1.5V6M-5 -4h6M-5 0h6M-5 4h4'/%3E%3C/g%3E%3Cg transform='translate(135,105)'%3E%3Ccircle r='20' fill='%23041d22'/%3E%3Cpath d='M0 -9a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 0 -9zM-2.5 7h5M-1.5 10h3'/%3E%3C/g%3E%3Cg transform='translate(50,175)'%3E%3Ccircle r='20' fill='%23041d22'/%3E%3Ccircle cx='0' cy='-5' r='4.5'/%3E%3Cpath d='M-8 9c0-4.5 3.5-7 8-7s8 2.5 8 7'/%3E%3C/g%3E%3Cg transform='translate(145,205)'%3E%3Ccircle r='21' fill='%23041d22'/%3E%3Cpath d='M-10 -6h6l2 2.5h12v11.5h-20z'/%3E%3C/g%3E%3Cg transform='translate(215,165)'%3E%3Ccircle r='24' fill='%23041d22'/%3E%3Ccircle cx='-5' cy='-4' r='5'/%3E%3Ccircle cx='-5' cy='-4' r='1.5'/%3E%3Ccircle cx='6' cy='5' r='6'/%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 260px 260px;
+    opacity: calc(0.08 + (var(--on, 0) * 0.14));
+    transition: opacity 0.5s ease;
 }
 
 .container {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,112 +49,350 @@
     padding: 2rem;
 }
 
+:root {
+    --cord: hsl(185, 20%, calc((45 + (var(--on, 0) * 45)) * 1%));
+    --opening: hsl(50, calc((10 + (var(--on, 0) * 80)) * 1%), calc((20 + (var(--on, 0) * 70)) * 1%));
+    --feature: #04181c;
+    --accent: 185;
+    --tongue: #e06952;
+    --base-top: hsl(var(--accent), 18%, calc((38 + (var(--on, 0) * 40)) * 1%));
+    --base-side: hsl(var(--accent), 22%, calc((20 + (var(--on, 0) * 38)) * 1%));
+    --post: hsl(var(--accent), 20%, calc((22 + (var(--on, 0) * 40)) * 1%));
+    --b-1: hsla(180, 25%, calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
+    --b-2: hsla(180, 25%, calc((20 + (var(--on, 0) * 30)) * 1%), 0.25);
+    --b-3: hsla(180, 25%, calc((20 + (var(--on, 0) * 30)) * 1%), 0.5);
+    --b-4: hsla(180, 25%, calc((20 + (var(--on, 0) * 30)) * 1%), 0.25);
+    --l-1: hsla(175, calc((15 + (var(--on, 0) * 40)) * 1%), calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
+    --l-2: hsla(175, calc((15 + (var(--on, 0) * 40)) * 1%), calc((50 + (var(--on, 0) * 50)) * 1%), 0.85);
+    --shade-hue: 178;
+    --t-1: hsl(var(--shade-hue), calc((15 + (var(--on, 0) * 35)) * 1%), calc((30 + (var(--on, 0) * 55)) * 1%));
+    --t-2: hsl(var(--shade-hue), calc((15 + (var(--on, 0) * 35)) * 1%), calc((20 + (var(--on, 0) * 35)) * 1%));
+    --t-3: hsl(var(--shade-hue), calc((15 + (var(--on, 0) * 35)) * 1%), calc((12 + (var(--on, 0) * 20)) * 1%));
+    --glow-color: hsl(178, 65%, 45%);
+    --glow-color-dark: hsl(184, 70%, 32%);
+}
+
+:host {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #041d22;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    width: 100%;
+}
+
+/* =========================================================
+   TARJETA GLASSMORPHISM 3D CON BORDE LUMINOSO GIRATORIO
+   ========================================================= */
 .login-form {
-    background: rgba(18, 25, 33, 0.9);
-    padding: 3rem 2.5rem;
-    border-radius: 20px;
-    min-width: 320px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(155deg, rgba(8, 46, 54, 0.84) 0%, rgba(3, 21, 26, 0.94) 100%) padding-box,
+        conic-gradient(
+            from var(--border-angle),
+            transparent 20%,
+            rgba(45, 212, 191, 0.25) 45%,
+            var(--glow-color) 52%,
+            #5eead4 56%,
+            transparent 75%
+        ) border-box;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 2.75rem 2.5rem;
+    border-radius: 24px;
+    min-width: 355px;
     opacity: 0;
-    transform: scale(0.8) translateY(20px);
+    transform: perspective(1000px) rotateY(-18deg) rotateX(10deg) scale(0.82) translateY(35px);
+    transform-style: preserve-3d;
     pointer-events: none;
-    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition:
+        opacity 0.55s ease,
+        transform 0.7s cubic-bezier(0.22, 1.35, 0.36, 1),
+        box-shadow 0.55s ease;
     border: 2px solid transparent;
-    box-shadow: 0 0 0px rgba(255, 255, 255, 0);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: borderSpin 5s linear infinite;
 }
 
 .login-form.active {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0);
     pointer-events: all;
-    border-color: var(--glow-color);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1),
-        0 0 30px var(--glow-color),
-        inset 0 0 15px rgba(255, 255, 255, 0.05);
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.6),
+        0 0 32px rgba(45, 212, 191, 0.22),
+        0 0 18px var(--glow-color),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.login-form.active:hover {
+    transform: perspective(1000px) rotateY(-2.5deg) rotateX(2deg) translateY(-4px);
+}
+
+@keyframes borderSpin {
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+/* Orbe de luz ambiental interno que respira dentro de la tarjeta */
+.form-glow-orb {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+    opacity: 0.25;
+    filter: blur(28px);
+    pointer-events: none;
+    animation: orbFloat 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat {
+    from { transform: translate(0, 0) scale(0.95); }
+    to { transform: translate(-25px, 20px) scale(1.15); }
+}
+
+/* =========================================================
+   ENTRADA ESCALONADA (STAGGER) DE CADA ELEMENTO DEL FORM
+   ========================================================= */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1);
+    transition-delay: calc(var(--i, 1) * 75ms);
+}
+
+.login-form.active .stagger-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================================
+   ENCABEZADO E INSIGNIA 3D FLOTANTE
+   ========================================================= */
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 0.9rem auto;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: #5eead4;
+    background: linear-gradient(145deg, rgba(45, 212, 191, 0.22), rgba(6, 40, 48, 0.8));
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.35),
+        0 0 16px rgba(45, 212, 191, 0.25);
+    animation: badgeFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
 }
 
 .login-form h2 {
-    color: #fff;
-    font-size: 2rem;
-    margin: 0 0 2rem 0;
-    text-align: center;
-    text-shadow: 0 0 8px var(--glow-color);
+    color: #f0fdfa;
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-shadow: 0 0 12px var(--glow-color);
 }
 
+.form-subtitle {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(153, 246, 228, 0.65);
+}
+
+/* =========================================================
+   CAMPOS DE ENTRADA CON PROFUNDIDAD Y MICRO-INTERACCIÓN
+   ========================================================= */
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
 }
 
 .form-group label {
     display: block;
-    color: #aaa;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 5px var(--glow-color);
+    color: #99f6e4;
+    font-size: 0.86rem;
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+    transition: color 0.3s ease;
+}
+
+.form-group:focus-within label {
+    color: #5eead4;
+    text-shadow: 0 0 8px var(--glow-color);
+}
+
+.input-3d-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.input-3d-shell:focus-within {
+    transform: translateY(-2px) scale(1.01);
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.9rem;
+    color: rgba(153, 246, 228, 0.55);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.input-3d-shell:focus-within .input-icon {
+    color: #5eead4;
+    transform: scale(1.1);
 }
 
 .form-group input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    padding: 0.8rem 1rem 0.8rem 2.65rem;
+    background: rgba(3, 21, 25, 0.65);
+    border: 1.5px solid rgba(45, 212, 191, 0.2);
+    border-radius: 12px;
     color: #fff;
-    font-size: 1rem;
+    font-size: 0.96rem;
     transition: all 0.3s ease;
 }
 
 .form-group input:focus {
     outline: none;
     border-color: var(--glow-color);
-    box-shadow: 0 0 10px var(--glow-color);
-    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        0 0 14px rgba(45, 212, 191, 0.3);
+    background: rgba(6, 38, 45, 0.85);
 }
 
 .form-group input::placeholder {
-    color: #666;
+    color: rgba(153, 246, 228, 0.38);
 }
 
+.toggle-password-btn {
+    background: rgba(3, 21, 25, 0.65);
+    border: 1.5px solid rgba(45, 212, 191, 0.2);
+    border-radius: 12px;
+    color: #99f6e4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toggle-password-btn:hover {
+    color: #fff;
+    border-color: var(--glow-color);
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px var(--glow-color);
+}
+
+/* =========================================================
+   BOTÓN PRINCIPAL CON DESTELLO HOLOGRÁFICO (SHIMMER)
+   ========================================================= */
 .login-btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    padding: 0.875rem;
+    padding: 0.92rem 1.2rem;
     background: linear-gradient(135deg, var(--glow-color), var(--glow-color-dark));
-    border: none;
-    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
     color: #fff;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    margin-top: 0.6rem;
+}
+
+.login-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
 }
 
 .login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 20px var(--glow-color);
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 24px var(--glow-color);
+}
+
+.login-btn:hover::after {
+    left: 145%;
+}
+
+.login-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.login-btn:hover svg {
+    transform: translateX(4px);
 }
 
 .login-btn:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.99);
 }
 
 .form-footer {
-    margin-top: 1.5rem;
+    margin-top: 1.4rem;
     text-align: center;
 }
 
 .forgot-link {
-    color: #888;
-    font-size: 0.9rem;
+    color: rgba(153, 246, 228, 0.65);
+    font-size: 0.88rem;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .forgot-link:hover {
-    color: var(--glow-color);
+    color: #5eead4;
     text-shadow: 0 0 10px var(--glow-color);
 }
 
+/* =========================================================
+   ESTILOS DE LA LÁMPARA (100% INTACTOS)
+   ========================================================= */
 .radio-controls {
     position: absolute;
     width: 1px;
@@ -235,4 +464,3 @@
 .top__body {
     fill: var(--t-3);
 }
-
